@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>Proyectada.Api</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Hash de contraseñas (módulo 0490) -->
+    <PackageReference Include="BCrypt.Net-Next" Version="4.0.3" />
+    <!-- Token JWT del login (módulo 0490) -->
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="10.0.15" />
+    <!-- Documento OpenAPI que lee Scalar -->
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.15" />
+    <!-- ADO.NET para SQL Server (SqlConnection, SqlCommand, SqlDataReader) -->
+    <PackageReference Include="Microsoft.Data.SqlClient" Version="6.1.8" />
+    <!-- Pantalla para probar los endpoints (visto en clase) -->
+    <PackageReference Include="Scalar.AspNetCore" Version="2.6.0" />
+  </ItemGroup>
+
+</Project>

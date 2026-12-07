@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Manual de identidad corporativa -->
+    <color name="azul_proyecta">#3D5AFE</color>
+    <color name="tinta">#0B0B0B</color>
+    <color name="nube">#F4F5FA</color>
+    <color name="ambar_impulso">#FFB547</color>
+    <color name="grafito">#5B6270</color>
+    <color name="blanco">#FFFFFF</color>
+    <color name="borde">#E5E7EB</color>
+    <color name="azul_claro">#E8ECFF</color>
+    <color name="negro">#FF000000</color>
+
+    <!-- Colores de los estados de una tarea -->
+    <color name="estado_por_hacer">#94A3B8</color>
+    <color name="estado_en_progreso">#FFB547</color>
+    <color name="estado_en_revision">#8B5CF6</color>
+    <color name="estado_hecho">#22C55E</color>
+    <color name="estado_bloqueada">#EF4444</color>
+
+    <!-- Texto de las etiquetas de estado (más oscuro para que se lea sobre el fondo claro) -->
+    <color name="texto_en_progreso">#9A6200</color>
+    <color name="texto_hecho">#15803D</color>
+
+    <!-- Fondo claro de las etiquetas de estado -->
+    <color name="fondo_por_hacer">#EEF1F5</color>
+    <color name="fondo_en_progreso">#FFF3DD</color>
+    <color name="fondo_en_revision">#EFE8FE</color>
+    <color name="fondo_hecho">#E3F8EA</color>
+    <color name="fondo_bloqueada">#FDE7E7</color>
+
+    <!-- Blancos semitransparentes sobre fondos de color -->
+    <color name="barra_cabecera_vacio">#55FFFFFF</color>
+    <color name="bloqueada_interior_fondo">#33FFFFFF</color>
+    <color name="bloqueada_interior_borde">#66FFFFFF</color>
+</resources>

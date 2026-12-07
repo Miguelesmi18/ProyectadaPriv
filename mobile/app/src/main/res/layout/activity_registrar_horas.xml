@@ -1,0 +1,204 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- M05 · Registrar horas -->
+<!-- Esta parte es de información externa que no sale en los vídeos:
+     fitsSystemWindows deja el hueco de la barra de estado y de la de gestos
+     Por qué: desde Android 15 las pantallas se dibujan por debajo de las barras del sistema -->
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:fitsSystemWindows="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="@dimen/margen_cabecera_volver">
+
+        <!-- Esta parte es de información externa que no sale en los vídeos -->
+        <!-- Por qué: ImageButton para volver y ScrollView porque el formulario es más largo que la pantalla -->
+        <ImageButton
+            android:id="@+id/BtnRegistrarCerrar"
+            android:layout_width="@dimen/tamano_boton_icono"
+            android:layout_height="@dimen/tamano_boton_icono"
+            android:background="@null"
+            android:contentDescription="@string/registrar_cancelar"
+            android:src="@drawable/ic_arrow_back" />
+
+    </LinearLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="20dp"
+            android:paddingEnd="20dp">
+
+            <TextView
+                style="@style/Proyectada.Titulo"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/registrar_titulo" />
+
+            <TextView
+                android:id="@+id/LblRegistrarTarea"
+                style="@style/Proyectada.Subtitulo"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/separacion_mini"
+                android:textSize="@dimen/texto_normal" />
+
+            <TextView
+                style="@style/Proyectada.Subtitulo"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/separacion_muy_grande"
+                android:text="@string/registrar_fecha" />
+
+            <TextView
+                android:id="@+id/LblRegistrarFecha"
+                style="@style/Proyectada.Texto"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/alto_boton"
+                android:layout_marginTop="@dimen/separacion_pequena"
+                android:background="@drawable/bg_campo"
+                android:gravity="center_vertical"
+                android:paddingStart="@dimen/relleno_campo"
+                android:paddingEnd="@dimen/relleno_campo"
+                android:textSize="@dimen/texto_grande" />
+
+            <TextView
+                style="@style/Proyectada.Subtitulo"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/separacion_muy_grande"
+                android:text="@string/registrar_horas_dedicadas" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/separacion_media"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/BtnRegistrarMenos"
+                    style="@style/Proyectada.Chip"
+                    android:layout_width="52dp"
+                    android:layout_height="@dimen/alto_boton"
+                    android:layout_marginBottom="0dp"
+                    android:layout_marginEnd="0dp"
+                    android:background="@drawable/bg_avatar_gris"
+                    android:text="@string/registrar_menos"
+                    android:textColor="@color/tinta"
+                    android:textSize="@dimen/texto_titulo" />
+
+                <TextView
+                    android:id="@+id/LblRegistrarHoras"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:fontFamily="@font/montserrat_bold"
+                    android:gravity="center"
+                    android:textColor="@color/tinta"
+                    android:textSize="40sp" />
+
+                <Button
+                    android:id="@+id/BtnRegistrarMas"
+                    style="@style/Proyectada.Chip"
+                    android:layout_width="52dp"
+                    android:layout_height="@dimen/alto_boton"
+                    android:layout_marginBottom="0dp"
+                    android:layout_marginEnd="0dp"
+                    android:background="@drawable/bg_avatar_gris"
+                    android:text="@string/registrar_mas"
+                    android:textColor="@color/tinta"
+                    android:textSize="@dimen/texto_titulo" />
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="@dimen/separacion"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/BtnRegistrar05"
+                    style="@style/Proyectada.Chip"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_insignia"
+                    android:text="@string/registrar_05"
+                    android:textColor="@color/azul_proyecta" />
+
+                <Button
+                    android:id="@+id/BtnRegistrar1"
+                    style="@style/Proyectada.Chip"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_insignia"
+                    android:text="@string/registrar_1"
+                    android:textColor="@color/azul_proyecta" />
+
+                <Button
+                    android:id="@+id/BtnRegistrar2"
+                    style="@style/Proyectada.Chip"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_insignia"
+                    android:text="@string/registrar_2"
+                    android:textColor="@color/azul_proyecta" />
+
+                <Button
+                    android:id="@+id/BtnRegistrar4"
+                    style="@style/Proyectada.Chip"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_insignia"
+                    android:text="@string/registrar_4"
+                    android:textColor="@color/azul_proyecta" />
+
+            </LinearLayout>
+
+            <TextView
+                style="@style/Proyectada.Subtitulo"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/separacion"
+                android:text="@string/registrar_comentario" />
+
+            <EditText
+                android:id="@+id/TxtRegistrarComentario"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/alto_boton"
+                android:layout_marginTop="@dimen/separacion_pequena"
+                android:background="@drawable/bg_campo"
+                android:fontFamily="@font/inter_regular"
+                android:hint="@string/registrar_comentario_hint"
+                android:inputType="textCapSentences"
+                android:paddingStart="@dimen/relleno_campo"
+                android:paddingEnd="@dimen/relleno_campo"
+                android:textColor="@color/tinta"
+                android:textSize="15sp" />
+
+        </LinearLayout>
+    </ScrollView>
+
+    <Button
+        android:id="@+id/BtnRegistrarGuardar"
+        style="@style/Proyectada.Boton"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/alto_boton"
+        android:layout_margin="20dp"
+        android:text="@string/registrar_guardar" />
+
+</LinearLayout>

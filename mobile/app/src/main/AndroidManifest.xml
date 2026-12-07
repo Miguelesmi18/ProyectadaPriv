@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Para acceder a la API (REGLA-0489-067) -->
+    <uses-permission android:name="android.permission.INTERNET"/>
+
+    <!-- Esta parte es de información externa que no sale en los vídeos:
+         usesCleartextTraffic permite llamar a la API por http (sin https) en desarrollo;
+         localeConfig y el servicio AppLocalesMetadataHolderService guardan el idioma
+         elegido dentro de la app
+         Por qué: la API va por http en el ordenador de clase y el enunciado pide cambiar de idioma dentro de la app -->
+    <application
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:localeConfig="@xml/locales_config"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:usesCleartextTraffic="true"
+        android:theme="@style/Theme.ProyectadaMobileApp">
+
+        <service
+            android:name="androidx.appcompat.app.AppLocalesMetadataHolderService"
+            android:enabled="false"
+            android:exported="false">
+            <meta-data
+                android:name="autoStoreLocales"
+                android:value="true" />
+        </service>
+
+        <!-- M01 · Pantalla de inicio -->
+        <activity
+            android:name=".activities.MainActivity"
+            android:screenOrientation="portrait"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- M02 · Inicio de sesión -->
+        <activity
+            android:name=".activities.LoginActivity"
+            android:screenOrientation="portrait"
+            android:exported="false" />
+
+        <!-- M03 · Mis tareas (técnico) y M12 · Tareas (administrador) -->
+        <activity
+            android:name=".activities.TareasActivity"
+            android:screenOrientation="portrait"
+            android:exported="false" />
+
+        <!-- M04 · Detalle de tarea (y M04b, tarea bloqueada) -->
+        <activity
+            android:name=".activities.DetalleTareaActivity"
+            android:screenOrientation="portrait"
+            android:exported="false" />
+
+        <!-- M05 · Registrar horas -->
+        <activity
+            android:name=".activities.RegistrarHorasActivity"
+            android:screenOrientation="portrait"
+            android:exported="false" />
+
+        <!-- M06 · Proyectos (técnico) y M10 · Proyectos (administrador) -->
+        <activity
+            android:name=".activities.ProyectosActivity"
+            android:screenOrientation="portrait"
+            android:exported="false" />
+
+        <!-- M07 · Tablero del proyecto -->
+        <activity
+            android:name=".activities.TableroActivity"
+            android:screenOrientation="portrait"
+            android:exported="false" />
+
+        <!-- M08 · Resumen y estadísticas -->
+        <activity
+            android:name=".activities.ResumenActivity"
+            android:screenOrientation="portrait"
+            android:exported="false" />
+
+        <!-- M09 · Perfil y ajustes -->
+        <activity
+            android:name=".activities.PerfilActivity"
+            android:screenOrientation="portrait"
+            android:exported="false" />
+
+    </application>
+
+</manifest>

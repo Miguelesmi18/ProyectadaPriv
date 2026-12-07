@@ -1,0 +1,188 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{29C600CD-D5A3-4391-B9E9-15E01857F79A}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>GestionProyectos.Desktop</RootNamespace>
+    <AssemblyName>GestionProyectos.Desktop</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Deployment" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- JSON de las peticiones a la API (ReadFromJsonAsync, PostAsJsonAsync...), como en el vídeo de 0486_02 -->
+    <PackageReference Include="System.Net.Http.Json">
+      <Version>9.0.0</Version>
+    </PackageReference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Forms\Dialogos\FormAsignar.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\Dialogos\FormAvisoTarea.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\Dialogos\FormEliminarTarea.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\Dialogos\FormTareaConHoras.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\Dialogos\FormConfirmar.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\Dialogos\FormConfirmar.Designer.cs">
+      <DependentUpon>FormConfirmar.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\Dialogos\FormDependencia.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\Dialogos\FormDialogo.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\Dialogos\FormProyecto.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\Dialogos\FormSubtarea.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\Dialogos\FormSubtarea.Designer.cs">
+      <DependentUpon>FormSubtarea.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\Dialogos\FormUsuario.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\FormLogin.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\FormLogin.Designer.cs">
+      <DependentUpon>FormLogin.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\FormPrincipal.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\Vistas\FormCronograma.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\Vistas\FormDetalleProyecto.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\Vistas\FormDetalleTarea.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\Vistas\FormEstadisticas.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\Vistas\FormPanel.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\Vistas\FormPantalla.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\Vistas\FormProyectos.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\Vistas\FormTablero.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\Vistas\FormUsuarios.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\Dialogos\IconoAviso.cs" />
+    <Compile Include="Forms\Dialogos\OpcionRol.cs" />
+    <Compile Include="Forms\Dialogos\Persona.cs" />
+    <Compile Include="Forms\Vistas\Diagrama.cs" />
+    <Compile Include="Forms\Vistas\FilaResponsable.cs" />
+    <Compile Include="Forms\Vistas\GraficoEstados.cs" />
+    <Compile Include="Forms\Vistas\GraficoPersonas.cs" />
+    <Compile Include="Forms\Vistas\HorasPersona.cs" />
+    <Compile Include="Forms\Vistas\Leyenda.cs" />
+    <Compile Include="Forms\Vistas\TarjetaCrear.cs" />
+    <Compile Include="Models\DatosEnvio.cs" />
+    <Compile Include="Models\FilaTarea.cs" />
+    <Compile Include="Models\Formato.cs" />
+    <Compile Include="Models\Proyecto.cs" />
+    <Compile Include="Models\RegistroHoras.cs" />
+    <Compile Include="Models\ResumenProyecto.cs" />
+    <Compile Include="Models\Tarea.cs" />
+    <Compile Include="Models\Usuario.cs" />
+    <Compile Include="Program.cs" />
+    <Compile Include="Services\HttpClientApi.cs" />
+    <Compile Include="Services\HttpClientAuth.cs" />
+    <Compile Include="Services\HttpClientProyectos.cs" />
+    <Compile Include="Services\HttpClientTareas.cs" />
+    <Compile Include="Services\HttpClientUsuarios.cs" />
+    <Compile Include="UI\Componentes.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="UI\ComponentesEliminar.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="UI\RoundedControls.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="UI\Theme.cs" />
+    <Compile Include="UI\Ui.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config" />
+  </ItemGroup>
+  <ItemGroup />
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>

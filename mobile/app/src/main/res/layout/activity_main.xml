@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- M01 · Pantalla de inicio: logotipo en negativo sobre Azul Proyecta mientras se comprueba la sesión -->
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/azul_proyecta"
+    android:gravity="center"
+    android:orientation="vertical">
+
+    <ImageView
+        android:layout_width="96dp"
+        android:layout_height="96dp"
+        android:contentDescription="@string/app_name"
+        android:src="@drawable/logo_fondo" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/separacion_grande"
+        android:fontFamily="@font/montserrat_extrabold"
+        android:text="@string/app_name"
+        android:textAllCaps="true"
+        android:textColor="@color/blanco"
+        android:textSize="28sp" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/separacion_pequena"
+        android:fontFamily="@font/inter_regular"
+        android:text="@string/eslogan"
+        android:textColor="@color/blanco"
+        android:textSize="@dimen/texto_normal" />
+
+    <!-- Esta parte es de información externa que no sale en los vídeos -->
+    <!-- Por qué: ProgressBar indica que la app está comprobando la sesión con la API antes de abrir la pantalla -->
+    <ProgressBar
+        android:layout_width="32dp"
+        android:layout_height="32dp"
+        android:layout_marginTop="40dp"
+        android:indeterminateTint="@color/blanco" />
+
+</LinearLayout>

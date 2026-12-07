@@ -1,0 +1,168 @@
+<resources>
+    <string name="app_name">Proyectada</string>
+    <string name="eslogan">Organise. Collaborate. Deliver.</string>
+
+    <!-- M02 · Sign in -->
+    <string name="login_titulo">Sign in</string>
+    <string name="login_subtitulo">Use your team username</string>
+    <string name="login_usuario">Username</string>
+    <string name="login_password">Password</string>
+    <string name="login_entrar">Sign in</string>
+    <string name="login_ayuda">No access? Ask an administrator to reset your password.</string>
+    <string name="login_faltan_datos">Enter your username and password</string>
+    <string name="login_incorrecto">Wrong username or password</string>
+
+    <!-- Languages -->
+    <string name="idioma">Language</string>
+    <string name="idioma_ca_corto">CA</string>
+    <string name="idioma_es_corto">ES</string>
+    <string name="idioma_en_corto">EN</string>
+    <string name="idioma_ca">Català</string>
+    <string name="idioma_es">Castellano</string>
+    <string name="idioma_en">English</string>
+
+    <!-- Navigation bar -->
+    <string name="nav_tareas">Tasks</string>
+    <string name="nav_proyectos">Projects</string>
+    <string name="nav_resumen">Summary</string>
+    <string name="nav_perfil">Profile</string>
+
+    <!-- M03 · My tasks and M12 · Tasks (administrator) -->
+    <string name="tareas_titulo_tecnico">My tasks</string>
+    <string name="tareas_titulo_admin">Tasks</string>
+    <string name="tareas_subtitulo_tecnico">Your tasks in %1$d projects</string>
+    <string name="tareas_subtitulo_tecnico_uno">Your tasks in 1 project</string>
+    <string name="tareas_subtitulo_admin">All tasks · read only</string>
+    <string name="tareas_hoy_llevas">Today so far</string>
+    <string name="tareas_semana">Week: %1$s</string>
+    <string name="tareas_abiertas">Open tasks</string>
+    <string name="tareas_bloqueadas_hechas">Blocked: %1$d · Done: %2$d</string>
+    <string name="tareas_vacia">No tasks in this filter</string>
+    <string name="filtro_todas">All (%1$d)</string>
+    <string name="filtro_bloqueadas">Blocked</string>
+
+    <!-- Task states -->
+    <string name="estado_por_hacer">To do</string>
+    <string name="estado_en_progreso">In progress</string>
+    <string name="estado_en_revision">In review</string>
+    <string name="estado_hecho">Done</string>
+    <string name="estado_bloqueada">Blocked</string>
+
+    <!-- Project states -->
+    <string name="proyecto_planificado">Planned</string>
+    <string name="proyecto_en_curso">In progress</string>
+    <string name="proyecto_finalizado">Finished</string>
+    <string name="proyecto_cancelado">Cancelled</string>
+
+    <!-- Row texts -->
+    <string name="vence">due %1$s</string>
+    <string name="cerrada">closed %1$s</string>
+    <string name="espera_a">waiting for %1$s</string>
+    <string name="sin_fecha">no date</string>
+    <string name="horas_de">%1$s / %2$s</string>
+
+    <!-- M04 · Task detail -->
+    <string name="detalle_titulo">Task detail</string>
+    <string name="detalle_ver_tablero">Board</string>
+    <string name="detalle_estado">Status</string>
+    <string name="detalle_tus_estimadas">Your estimate</string>
+    <string name="detalle_tus_horas">Your hours</string>
+    <string name="detalle_estimadas">Estimated</string>
+    <string name="detalle_horas_reales">Actual hours</string>
+    <string name="detalle_restantes">Remaining</string>
+    <string name="detalle_registrar_horas">+ Log hours</string>
+    <string name="detalle_descripcion">Description</string>
+    <string name="detalle_sin_descripcion">No description.</string>
+    <string name="detalle_subtarea">Subtask · %1$d/1</string>
+    <string name="detalle_depende_de">Depends on · %1$d</string>
+    <string name="detalle_bloqueada">Blocked</string>
+    <string name="detalle_espera_a">Waiting for %1$d tasks</string>
+    <string name="detalle_espera_a_uno">Waiting for 1 task</string>
+    <string name="detalle_se_desbloquea">When it is Done, this task is unlocked</string>
+    <string name="detalle_aviso_bloqueo">In progress, In review and Done are enabled when the previous tasks are finished.</string>
+    <string name="detalle_solo_lectura">Read only: you can\'t change this task.</string>
+    <string name="detalle_estado_cambiado">Status changed</string>
+
+    <!-- M05 · Log hours -->
+    <string name="registrar_titulo">Log hours</string>
+    <string name="registrar_fecha">Date</string>
+    <string name="registrar_hoy">Today, %1$s</string>
+    <string name="registrar_horas_dedicadas">Hours spent</string>
+    <string name="registrar_menos">−</string>
+    <string name="registrar_mas">+</string>
+    <string name="registrar_05">0.5 h</string>
+    <string name="registrar_1">1 h</string>
+    <string name="registrar_2">2 h</string>
+    <string name="registrar_4">4 h</string>
+    <string name="registrar_comentario">Comment (optional)</string>
+    <string name="registrar_comentario_hint">What did you do?</string>
+    <string name="registrar_guardar">Save hours</string>
+    <string name="registrar_cancelar">Cancel</string>
+    <string name="registrar_guardadas">Hours saved</string>
+    <string name="registrar_fecha_futura">The date can\'t be in the future</string>
+
+    <!-- M06 · Projects and M10 · Projects (administrator) -->
+    <string name="proyectos_titulo">Projects</string>
+    <string name="proyectos_subtitulo_tecnico">You are a member of %1$d projects</string>
+    <string name="proyectos_subtitulo_tecnico_uno">You are a member of 1 project</string>
+    <string name="proyectos_subtitulo_admin">Progress · all projects</string>
+    <string name="proyectos_solo_lectura">Read only</string>
+    <string name="proyectos_en_curso">Projects in progress</string>
+    <string name="proyectos_tareas_bloqueadas">Blocked tasks</string>
+    <string name="proyectos_todos">All</string>
+    <string name="proyectos_tareas">Tasks: %1$d/%2$d</string>
+    <string name="proyectos_fechas">%1$s → %2$s</string>
+    <string name="proyectos_vacia">No projects</string>
+    <string name="porcentaje">%1$d %%</string>
+
+    <!-- M07 · Board -->
+    <string name="tablero_titulo">%1$s · Board</string>
+    <string name="tablero_subtitulo">%1$d tasks · %2$d %% completed</string>
+    <string name="tablero_columna">%1$s %2$d</string>
+    <string name="tablero_horas">Hours: %1$s estimated · %2$s actual</string>
+    <string name="tablero_costes">Budget: %1$s · Actual cost: %2$s</string>
+
+    <!-- M08 · Summary -->
+    <string name="resumen_titulo">Summary</string>
+    <string name="resumen_subtitulo_tecnico">Your statistics</string>
+    <string name="resumen_subtitulo_admin">All projects · read only</string>
+    <string name="resumen_semana">Week</string>
+    <string name="resumen_mes">Month</string>
+    <string name="resumen_total">Total</string>
+    <string name="resumen_horas">Hours</string>
+    <string name="resumen_tareas_hechas">Tasks done</string>
+    <string name="resumen_media_diaria">Daily average</string>
+    <string name="resumen_desviacion">Deviation</string>
+    <string name="resumen_ultimos_7_dias">Last 7 days</string>
+    <string name="resumen_tareas_por_estado">Tasks by status</string>
+    <string name="resumen_tareas_finalizadas">Finished tasks</string>
+    <string name="resumen_leyenda">Green: within the estimate · Red: went over the estimated hours</string>
+    <string name="resumen_sin_finalizadas">No finished tasks yet</string>
+    <string name="resumen_tareas_abiertas">Open tasks</string>
+    <string name="resumen_horas_reales">Actual hours</string>
+    <string name="resumen_bloqueadas">Blocked</string>
+    <string name="resumen_dia_lunes">M</string>
+    <string name="resumen_dia_martes">T</string>
+    <string name="resumen_dia_miercoles">W</string>
+    <string name="resumen_dia_jueves">T</string>
+    <string name="resumen_dia_viernes">F</string>
+    <string name="resumen_dia_sabado">S</string>
+    <string name="resumen_dia_domingo">S</string>
+
+    <!-- M09 · Profile -->
+    <string name="perfil_titulo">Profile</string>
+    <string name="perfil_rol_admin">Administrator</string>
+    <string name="perfil_rol_tecnico">Technician</string>
+    <string name="perfil_datos_locales">Local data (files folder)</string>
+    <string name="perfil_cerrar_sesion">Sign out</string>
+    <string name="perfil_tamano">%1$d B</string>
+
+    <!-- API errors -->
+    <string name="error_conexion">Can\'t connect to the API</string>
+    <string name="error_sesion">Your session has expired: sign in again</string>
+    <string name="error_permiso">You don\'t have permission for this action</string>
+    <string name="error_tarea_bloqueada">The task is blocked: its previous tasks have to be finished first</string>
+    <string name="error_datos">The data is not valid</string>
+    <string name="error_no_encontrado">Not found</string>
+    <string name="error_desconocido">API error</string>
+</resources>

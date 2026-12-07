@@ -1,0 +1,248 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- M03 · Mis tareas (técnico) y M12 · Tareas (administrador, solo lectura) -->
+<!-- Esta parte es de información externa que no sale en los vídeos:
+     fitsSystemWindows deja el hueco de la barra de estado y de la de gestos
+     Por qué: desde Android 15 las pantallas se dibujan por debajo de las barras del sistema -->
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:fitsSystemWindows="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="@dimen/margen_pantalla"
+        android:paddingTop="@dimen/margen_pantalla_arriba"
+        android:paddingEnd="@dimen/margen_pantalla">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/LblTareasTitulo"
+                style="@style/Proyectada.Titulo"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content" />
+
+            <TextView
+                android:id="@+id/LblTareasSubtitulo"
+                style="@style/Proyectada.Subtitulo"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content" />
+
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/LblTareasAvatar"
+            style="@style/Proyectada.Avatar"
+            android:layout_width="40dp"
+            android:layout_height="40dp" />
+
+    </LinearLayout>
+
+    <!-- Cabecera azul: horas de hoy y de la semana (técnico) o tareas abiertas (ADMIN) -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/margen_pantalla"
+        android:layout_marginTop="@dimen/separacion"
+        android:layout_marginEnd="@dimen/margen_pantalla"
+        android:background="@drawable/bg_cabecera"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:padding="@dimen/relleno_tarjeta">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/LblTareasCabeceraEtiqueta"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/inter_regular"
+                android:textColor="@color/blanco"
+                android:textSize="@dimen/texto_pequeno" />
+
+            <TextView
+                android:id="@+id/LblTareasCabeceraValor"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/montserrat_bold"
+                android:textColor="@color/blanco"
+                android:textSize="26sp" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="end"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/LblTareasCabeceraDerecha"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/inter_regular"
+                android:textColor="@color/blanco"
+                android:textSize="@dimen/texto_pequeno" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/alto_barra_progreso"
+                android:layout_marginTop="@dimen/separacion_pequena"
+                android:orientation="horizontal">
+
+                <View
+                    android:id="@+id/VwTareasBarraRelleno"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="0"
+                    android:background="@color/ambar_impulso" />
+
+                <View
+                    android:id="@+id/VwTareasBarraVacio"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:background="@color/barra_cabecera_vacio" />
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+    <!-- Filtros por estado -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/separacion_media_grande"
+        android:orientation="horizontal"
+        android:paddingStart="@dimen/margen_pantalla"
+        android:paddingEnd="@dimen/margen_pantalla">
+
+        <Button
+            android:id="@+id/BtnTareasTodas"
+            style="@style/Proyectada.Chip"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content" />
+
+        <Button
+            android:id="@+id/BtnTareasPorHacer"
+            style="@style/Proyectada.Chip"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/estado_por_hacer" />
+
+        <Button
+            android:id="@+id/BtnTareasEnProgreso"
+            style="@style/Proyectada.Chip"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/estado_en_progreso" />
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:paddingStart="@dimen/margen_pantalla"
+        android:paddingEnd="@dimen/margen_pantalla">
+
+        <Button
+            android:id="@+id/BtnTareasEnRevision"
+            style="@style/Proyectada.Chip"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/estado_en_revision" />
+
+        <Button
+            android:id="@+id/BtnTareasHecho"
+            style="@style/Proyectada.Chip"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/estado_hecho" />
+
+        <Button
+            android:id="@+id/BtnTareasBloqueadas"
+            style="@style/Proyectada.Chip"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/filtro_bloqueadas" />
+
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/LblTareasVacia"
+        style="@style/Proyectada.Subtitulo"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/separacion_muy_grande"
+        android:gravity="center"
+        android:text="@string/tareas_vacia"
+        android:visibility="gone" />
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/LstTareas"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:clipToPadding="false"
+        android:paddingStart="@dimen/margen_pantalla"
+        android:paddingEnd="@dimen/margen_pantalla"
+        android:paddingBottom="8dp" />
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/grosor_linea"
+        android:background="@color/borde" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/alto_barra_navegacion"
+        android:orientation="horizontal">
+
+        <Button
+            android:id="@+id/BtnTareasNav1"
+            style="@style/Proyectada.Nav"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1" />
+
+        <Button
+            android:id="@+id/BtnTareasNav2"
+            style="@style/Proyectada.Nav"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1" />
+
+        <Button
+            android:id="@+id/BtnTareasNav3"
+            style="@style/Proyectada.Nav"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1" />
+
+        <Button
+            android:id="@+id/BtnTareasNav4"
+            style="@style/Proyectada.Nav"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1" />
+
+    </LinearLayout>
+
+</LinearLayout>

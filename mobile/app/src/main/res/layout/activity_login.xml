@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- M02 · Inicio de sesión -->
+<!-- Esta parte es de información externa que no sale en los vídeos:
+     fitsSystemWindows deja el hueco de la barra de estado y de la de gestos
+     Por qué: desde Android 15 las pantallas se dibujan por debajo de las barras del sistema -->
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:fitsSystemWindows="true">
+
+    <!-- Esta parte es de información externa que no sale en los vídeos -->
+    <!-- Por qué: ScrollView para que el formulario se pueda desplazar cuando el teclado tapa la pantalla -->
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:padding="24dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <ImageView
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="@dimen/separacion_muy_grande"
+                android:adjustViewBounds="true"
+                android:contentDescription="@string/app_name"
+                android:src="@drawable/logo_horizontal" />
+
+            <TextView
+                style="@style/Proyectada.Titulo"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="56dp"
+                android:text="@string/login_titulo"
+                android:textSize="28sp" />
+
+            <TextView
+                style="@style/Proyectada.Subtitulo"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/separacion_muy_pequena"
+                android:text="@string/login_subtitulo"
+                android:textSize="@dimen/texto_normal" />
+
+            <TextView
+                style="@style/Proyectada.Subtitulo"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="28dp"
+                android:text="@string/login_usuario" />
+
+            <EditText
+                android:id="@+id/TxtLoginUsuario"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/alto_boton"
+                android:layout_marginTop="@dimen/separacion_pequena"
+                android:background="@drawable/bg_campo"
+                android:fontFamily="@font/inter_regular"
+                android:inputType="text"
+                android:paddingStart="@dimen/relleno_campo"
+                android:paddingEnd="@dimen/relleno_campo"
+                android:textColor="@color/tinta"
+                android:textSize="@dimen/texto_grande" />
+
+            <TextView
+                style="@style/Proyectada.Subtitulo"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/separacion_grande"
+                android:text="@string/login_password" />
+
+            <EditText
+                android:id="@+id/TxtLoginPassword"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/alto_boton"
+                android:layout_marginTop="@dimen/separacion_pequena"
+                android:background="@drawable/bg_campo"
+                android:fontFamily="@font/inter_regular"
+                android:inputType="textPassword"
+                android:paddingStart="@dimen/relleno_campo"
+                android:paddingEnd="@dimen/relleno_campo"
+                android:textColor="@color/tinta"
+                android:textSize="@dimen/texto_grande" />
+
+            <Button
+                android:id="@+id/BtnLoginEntrar"
+                style="@style/Proyectada.Boton"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/alto_boton"
+                android:layout_marginTop="@dimen/separacion_muy_grande"
+                android:text="@string/login_entrar" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/separacion_grande"
+                android:fontFamily="@font/inter_regular"
+                android:gravity="center"
+                android:text="@string/login_ayuda"
+                android:textColor="@color/azul_proyecta"
+                android:textSize="@dimen/texto_secundario" />
+
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- Idioma: por defecto el del dispositivo; aquí se puede cambiar -->
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginBottom="@dimen/separacion"
+        android:orientation="horizontal">
+
+        <Button
+            android:id="@+id/BtnLoginCa"
+            style="@style/Proyectada.Chip"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_idioma"
+            android:text="@string/idioma_ca_corto" />
+
+        <Button
+            android:id="@+id/BtnLoginEs"
+            style="@style/Proyectada.Chip"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_idioma"
+            android:text="@string/idioma_es_corto" />
+
+        <Button
+            android:id="@+id/BtnLoginEn"
+            style="@style/Proyectada.Chip"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_idioma"
+            android:text="@string/idioma_en_corto" />
+
+    </LinearLayout>
+
+</LinearLayout>

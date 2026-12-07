@@ -1,0 +1,178 @@
+<resources>
+    <string name="app_name">Proyectada</string>
+    <string name="eslogan">Organiza. Colabora. Entrega.</string>
+
+    <!-- M02 · Inicio de sesión -->
+    <string name="login_titulo">Inicia sesión</string>
+    <string name="login_subtitulo">Accede con tu usuario del equipo</string>
+    <string name="login_usuario">Usuario</string>
+    <string name="login_password">Contraseña</string>
+    <string name="login_entrar">Entrar</string>
+    <string name="login_ayuda">¿Sin acceso? Pide a un administrador que restablezca tu contraseña.</string>
+    <string name="login_faltan_datos">Escribe el usuario y la contraseña</string>
+    <string name="login_incorrecto">Usuario o contraseña incorrectos</string>
+
+    <!-- Idiomas -->
+    <string name="idioma">Idioma</string>
+    <string name="idioma_ca_corto">CA</string>
+    <string name="idioma_es_corto">ES</string>
+    <string name="idioma_en_corto">EN</string>
+    <string name="idioma_ca">Català</string>
+    <string name="idioma_es">Castellano</string>
+    <string name="idioma_en">English</string>
+
+    <!-- Barra de navegación -->
+    <string name="nav_tareas">Tareas</string>
+    <string name="nav_proyectos">Proyectos</string>
+    <string name="nav_resumen">Resumen</string>
+    <string name="nav_perfil">Perfil</string>
+
+    <!-- M03 · Mis tareas y M12 · Tareas (administrador) -->
+    <string name="tareas_titulo_tecnico">Mis tareas</string>
+    <string name="tareas_titulo_admin">Tareas</string>
+    <string name="tareas_subtitulo_tecnico">Tus tareas en %1$d proyectos</string>
+    <string name="tareas_subtitulo_tecnico_uno">Tus tareas en 1 proyecto</string>
+    <string name="tareas_subtitulo_admin">Todas las tareas · solo lectura</string>
+    <string name="tareas_hoy_llevas">Hoy llevas</string>
+    <string name="tareas_semana">Semana: %1$s</string>
+    <string name="tareas_abiertas">Tareas abiertas</string>
+    <string name="tareas_bloqueadas_hechas">Bloqueadas: %1$d · Hechas: %2$d</string>
+    <string name="tareas_vacia">No hay tareas en este filtro</string>
+    <string name="filtro_todas">Todas (%1$d)</string>
+    <string name="filtro_bloqueadas">Bloqueadas</string>
+
+    <!-- Estados de una tarea -->
+    <string name="estado_por_hacer">Por hacer</string>
+    <string name="estado_en_progreso">En progreso</string>
+    <string name="estado_en_revision">En revisión</string>
+    <string name="estado_hecho">Hecho</string>
+    <string name="estado_bloqueada">Bloqueada</string>
+
+    <!-- Estados de un proyecto -->
+    <string name="proyecto_planificado">Planificado</string>
+    <string name="proyecto_en_curso">En curso</string>
+    <string name="proyecto_finalizado">Finalizado</string>
+    <string name="proyecto_cancelado">Cancelado</string>
+
+    <!-- Textos de las filas -->
+    <string name="vence">vence %1$s</string>
+    <string name="cerrada">cerrada %1$s</string>
+    <string name="espera_a">espera a %1$s</string>
+    <string name="sin_fecha">sin fecha</string>
+    <string name="horas_de">%1$s / %2$s</string>
+
+    <!-- M04 · Detalle de tarea -->
+    <string name="detalle_titulo">Detalle de tarea</string>
+    <string name="detalle_ver_tablero">Tablero</string>
+    <string name="detalle_estado">Estado</string>
+    <string name="detalle_tus_estimadas">Tus estimadas</string>
+    <string name="detalle_tus_horas">Tus horas</string>
+    <string name="detalle_estimadas">Estimadas</string>
+    <string name="detalle_horas_reales">Horas reales</string>
+    <string name="detalle_restantes">Restantes</string>
+    <string name="detalle_registrar_horas">+ Registrar horas</string>
+    <string name="detalle_descripcion">Descripción</string>
+    <string name="detalle_sin_descripcion">Sin descripción.</string>
+    <string name="detalle_subtarea">Subtarea · %1$d/1</string>
+    <string name="detalle_depende_de">Depende de · %1$d</string>
+    <string name="detalle_bloqueada">Bloqueada</string>
+    <string name="detalle_espera_a">Espera a %1$d tareas</string>
+    <string name="detalle_espera_a_uno">Espera a 1 tarea</string>
+    <string name="detalle_se_desbloquea">Cuando esté en Hecho, se desbloquea esta tarea</string>
+    <string name="detalle_aviso_bloqueo">En progreso, En revisión y Hecho se activan al terminar las tareas previas.</string>
+    <string name="detalle_solo_lectura">Solo lectura: no puedes cambiar esta tarea.</string>
+    <string name="detalle_estado_cambiado">Estado cambiado</string>
+
+    <!-- M05 · Registrar horas -->
+    <string name="registrar_titulo">Registrar horas</string>
+    <string name="registrar_fecha">Fecha</string>
+    <string name="registrar_hoy">Hoy, %1$s</string>
+    <string name="registrar_horas_dedicadas">Horas dedicadas</string>
+    <string name="registrar_menos">−</string>
+    <string name="registrar_mas">+</string>
+    <string name="registrar_05">0,5 h</string>
+    <string name="registrar_1">1 h</string>
+    <string name="registrar_2">2 h</string>
+    <string name="registrar_4">4 h</string>
+    <string name="registrar_comentario">Comentario (opcional)</string>
+    <string name="registrar_comentario_hint">¿Qué has hecho?</string>
+    <string name="registrar_guardar">Guardar horas</string>
+    <string name="registrar_cancelar">Cancelar</string>
+    <string name="registrar_guardadas">Horas guardadas</string>
+    <string name="registrar_fecha_futura">La fecha no puede ser futura</string>
+
+    <!-- M06 · Proyectos y M10 · Proyectos (administrador) -->
+    <string name="proyectos_titulo">Proyectos</string>
+    <string name="proyectos_subtitulo_tecnico">Eres miembro de %1$d proyectos</string>
+    <string name="proyectos_subtitulo_tecnico_uno">Eres miembro de 1 proyecto</string>
+    <string name="proyectos_subtitulo_admin">Progreso · todos los proyectos</string>
+    <string name="proyectos_solo_lectura">Solo lectura</string>
+    <string name="proyectos_en_curso">Proyectos en curso</string>
+    <string name="proyectos_tareas_bloqueadas">Tareas bloqueadas</string>
+    <string name="proyectos_todos">Todos</string>
+    <string name="proyectos_tareas">Tareas: %1$d/%2$d</string>
+    <string name="proyectos_fechas">%1$s → %2$s</string>
+    <string name="proyectos_vacia">No hay proyectos</string>
+    <string name="porcentaje">%1$d %%</string>
+
+    <!-- M07 · Tablero -->
+    <string name="tablero_titulo">%1$s · Tablero</string>
+    <string name="tablero_subtitulo">%1$d tareas · %2$d %% completado</string>
+    <string name="tablero_columna">%1$s %2$d</string>
+    <string name="tablero_horas">Horas: %1$s estimadas · %2$s reales</string>
+    <string name="tablero_costes">Presupuesto: %1$s · Coste real: %2$s</string>
+
+    <!-- M08 · Resumen -->
+    <string name="resumen_titulo">Resumen</string>
+    <string name="resumen_subtitulo_tecnico">Tus estadísticas</string>
+    <string name="resumen_subtitulo_admin">Todos los proyectos · solo lectura</string>
+    <string name="resumen_semana">Semana</string>
+    <string name="resumen_mes">Mes</string>
+    <string name="resumen_total">Total</string>
+    <string name="resumen_horas">Horas</string>
+    <string name="resumen_tareas_hechas">Tareas hechas</string>
+    <string name="resumen_media_diaria">Media diaria</string>
+    <string name="resumen_desviacion">Desviación</string>
+    <string name="resumen_ultimos_7_dias">Últimos 7 días</string>
+    <string name="resumen_tareas_por_estado">Tareas por estado</string>
+    <string name="resumen_tareas_finalizadas">Tareas finalizadas</string>
+    <string name="resumen_leyenda">Verde: dentro de lo estimado · Rojo: superó las horas estimadas</string>
+    <string name="resumen_sin_finalizadas">Todavía no hay tareas finalizadas</string>
+    <string name="resumen_tareas_abiertas">Tareas abiertas</string>
+    <string name="resumen_horas_reales">Horas reales</string>
+    <string name="resumen_bloqueadas">Bloqueadas</string>
+    <string name="resumen_dia_lunes">L</string>
+    <string name="resumen_dia_martes">M</string>
+    <string name="resumen_dia_miercoles">X</string>
+    <string name="resumen_dia_jueves">J</string>
+    <string name="resumen_dia_viernes">V</string>
+    <string name="resumen_dia_sabado">S</string>
+    <string name="resumen_dia_domingo">D</string>
+
+    <!-- M09 · Perfil -->
+    <string name="perfil_titulo">Perfil</string>
+    <string name="perfil_rol_admin">Administrador</string>
+    <string name="perfil_rol_tecnico">Técnico</string>
+    <string name="perfil_datos_locales">Datos locales (carpeta files)</string>
+    <string name="perfil_cerrar_sesion">Cerrar sesión</string>
+    <string name="perfil_tamano">%1$d B</string>
+
+    <!-- Errores de la API -->
+    <string name="error_conexion">No se puede conectar con la API</string>
+    <string name="error_sesion">La sesión ha caducado: vuelve a iniciar sesión</string>
+    <string name="error_permiso">No tienes permiso para esta acción</string>
+    <string name="error_tarea_bloqueada">La tarea está bloqueada: antes tienen que terminarse sus tareas previas</string>
+    <string name="error_datos">Los datos no son válidos</string>
+    <string name="error_no_encontrado">No se ha encontrado</string>
+    <string name="error_desconocido">Error de la API</string>
+
+    <!-- Símbolos que se ven en pantalla: son iguales en los tres idiomas y no se traducen.
+         Las comillas guardan los espacios del principio y del final. -->
+    <string name="separador" translatable="false">" · "</string>
+    <string name="simbolo_estado" translatable="false">"● "</string>
+    <string name="simbolo_horas" translatable="false">"⏱ "</string>
+    <string name="simbolo_fecha" translatable="false">"📅 "</string>
+    <string name="simbolo_desbloquea" translatable="false">"↓ "</string>
+    <string name="sin_valor" translatable="false">—</string>
+    <string name="signo_mas" translatable="false">+</string>
+</resources>

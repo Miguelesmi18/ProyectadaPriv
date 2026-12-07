@@ -1,0 +1,115 @@
+# ==========================================================
+#  PROYECTADA · .gitignore
+# ==========================================================
+
+# --- Configuración local de herramientas (no se comparte) ---
+CLAUDE.md
+CLAUDE.local.md
+.claude/
+docs/contexto/claude/
+
+# --- Secretos y configuración local ---
+.env
+.env.*
+appsettings.Development.json
+appsettings.*.local.json
+*.pfx
+*.p12
+local.properties
+secrets.properties
+
+# --- .NET / Visual Studio (api/ y desktop/) ---
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.rsuser
+TestResults/
+[Tt]est[Rr]esult*/
+*.nupkg
+*.snupkg
+packages/
+project.lock.json
+project.fragment.lock.json
+artifacts/
+*.log
+
+# --- Android / Kotlin / Gradle (mobile/) ---
+.gradle/
+build/
+captures/
+.externalNativeBuild/
+.cxx/
+*.apk
+*.aab
+*.ap_
+*.dex
+*.class
+*.hprof
+output-metadata.json
+
+# --- IDEs ---
+.idea/
+*.iml
+.vscode/
+*.swp
+
+# --- Sistema operativo ---
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# --- Claves y certificados (NUNCA subir una clave privada) ---
+*.pem
+*.key
+*.jks
+*.keystore
+keystore.properties
+*.cer.private
+
+# --- Secretos de .NET (api/ y desktop/) ---
+appsettings.Local.json
+appsettings.Production.json
+secrets.json
+
+# --- Variables de entorno: permitir la plantilla ---
+!.env.example
+
+# --- Restos extra de .NET / Visual Studio ---
+publish/
+PublishScripts/
+*.pubxml
+*.pubxml.user
+*.binlog
+msbuild.log
+_ReSharper*/
+*.DotSettings.user
+.ionide/
+.history/
+.dotnet/
+
+# --- Base de datos local y copias (el script .sql SÍ se sube) ---
+*.db
+*.sqlite
+*.sqlite3
+*.bak
+*.dump
+
+# --- Android extra (mobile/) ---
+.kotlin/
+*.keystore
+lint-results*.html
+lint-results*.xml
+
+# --- Temporales ---
+*.tmp
+*.temp
+*.orig
+~$*

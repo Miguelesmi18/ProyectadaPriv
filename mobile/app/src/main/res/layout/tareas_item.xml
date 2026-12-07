@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Fila de la lista de tareas (M03, M07 y M12): franja con el color del estado a la izquierda -->
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="@dimen/separacion_media"
+    android:background="@drawable/bg_tarjeta"
+    android:orientation="horizontal">
+
+    <View
+        android:id="@+id/VwListTareaEstado"
+        android:layout_width="4dp"
+        android:layout_height="match_parent"
+        android:layout_marginTop="1dp"
+        android:layout_marginBottom="1dp"
+        android:layout_marginStart="1dp" />
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:orientation="vertical"
+        android:padding="@dimen/relleno_tarjeta_medio">
+
+        <TextView
+            android:id="@+id/LblListTareaTitulo"
+            style="@style/Proyectada.Texto"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/inter_semibold"
+            android:textSize="15sp" />
+
+        <TextView
+            android:id="@+id/LblListTareaSubtitulo"
+            style="@style/Proyectada.Subtitulo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/separacion_mini"
+            android:textSize="@dimen/texto_pequeno" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/separacion_media_pequena"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/LblListTareaEstado"
+                style="@style/Proyectada.Etiqueta"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content" />
+
+            <TextView
+                android:id="@+id/LblListTareaHoras"
+                style="@style/Proyectada.Subtitulo"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="end"
+                android:textSize="@dimen/texto_pequeno" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+</LinearLayout>

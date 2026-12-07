@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Proyectada · Estudio</title>
+  <meta name="description" content="Preguntas, tests y código de Proyectada para preparar las presentaciones y la mesa de preguntas.">
+  <meta name="theme-color" content="#07080D">
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilos.css">
+  <script>
+    // Tema guardado (claro / oscuro) antes de pintar, para que no parpadee
+    try {
+      var tema = localStorage.getItem('proyectada.tema');
+      if (tema) document.documentElement.setAttribute('data-theme', tema);
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <!-- Iconos (rejilla 24 × 24, trazo 1,75). Se usan con <svg class="ic"><use href="#i-nombre"/></svg> -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-inicio" viewBox="0 0 24 24"><path d="M3.5 10.5 12 3.5l8.5 7V20a1 1 0 0 1-1 1h-4.75v-6h-5.5v6H4.5a1 1 0 0 1-1-1z"/></symbol>
+      <symbol id="i-test" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12.4 2.7 2.7L16.2 9.5"/></symbol>
+      <symbol id="i-mesa" viewBox="0 0 24 24"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 10v3.7l2.4 2.1M9.5 2.5h5M19 6l1.5-1.5"/></symbol>
+      <symbol id="i-tarjetas" viewBox="0 0 24 24"><rect x="6.5" y="3.5" width="13" height="16" rx="2.5"/><path d="M4 7.5v11a3 3 0 0 0 3 3h8.5"/></symbol>
+      <symbol id="i-banco" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></symbol>
+      <symbol id="i-codigo" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M13.5 4.5l-3 15"/></symbol>
+      <symbol id="i-endpoints" viewBox="0 0 24 24"><path d="M4 8h15m0 0-3.5-3.5M19 8l-3.5 3.5M20 16H5m0 0 3.5-3.5M5 16l3.5 3.5"/></symbol>
+      <symbol id="i-modelo" viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="7.5" ry="2.75"/><path d="M4.5 5.5v13c0 1.5 3.4 2.75 7.5 2.75s7.5-1.25 7.5-2.75v-13M4.5 12c0 1.5 3.4 2.75 7.5 2.75s7.5-1.25 7.5-2.75"/></symbol>
+      <symbol id="i-glosario" viewBox="0 0 24 24"><path d="M4.5 19V5.5a2 2 0 0 1 2-2H19.5v14H6.5a2 2 0 0 0-2 2 2 2 0 0 0 2 2h13M9 8h6"/></symbol>
+      <symbol id="i-guion" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12.5" rx="2"/><path d="M12 16.5V20M8 20.5h8M10.5 8 14 10.25 10.5 12.5z"/></symbol>
+      <symbol id="i-defensa" viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.4 7.5 9.5 4.3-1.1 7.5-4.9 7.5-9.5V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></symbol>
+      <symbol id="i-progreso" viewBox="0 0 24 24"><path d="M3 20.5h18M6.5 17v-5M11 17V7M15.5 17v-7.5M20 17V4.5"/></symbol>
+      <symbol id="i-cambios" viewBox="0 0 24 24"><circle cx="6" cy="5.5" r="2.25"/><circle cx="6" cy="18.5" r="2.25"/><circle cx="18" cy="8" r="2.25"/><path d="M6 7.75v8.5M18 10.25a6 6 0 0 1-6 6H8.25"/></symbol>
+      <symbol id="i-buscar" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4.5-4.5"/></symbol>
+      <symbol id="i-tema" viewBox="0 0 24 24"><path d="M20.5 13.2A8.5 8.5 0 1 1 10.8 3.5a6.6 6.6 0 0 0 9.7 9.7z"/></symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></symbol>
+      <symbol id="i-llama" viewBox="0 0 24 24"><path d="M12 21.5c3.9 0 6.8-2.6 6.8-6.5 0-3.1-1.9-5.5-3.5-7.2-.4 1.9-1.3 3-2.5 3.6.3-3.3-1.2-6.6-4.2-8.4.3 2.9-1.2 5-2.9 6.8-1.5 1.6-2.5 3.3-2.5 5.2 0 3.9 2.9 6.5 6.8 6.5z"/><path d="M12 21.5c-1.7 0-2.9-1.2-2.9-2.8 0-1.6 1.3-2.6 2.1-3.7.4 1 .9 1.4 1.6 1.6.2-.9.1-1.8-.3-2.7 1.5.9 2.4 2.5 2.4 4 0 2.1-1.2 3.6-2.9 3.6z"/></symbol>
+      <symbol id="i-rayo" viewBox="0 0 24 24"><path d="M13.5 2.5 4.5 13.5h6.5l-1 8 9-11h-6.5z"/></symbol>
+      <symbol id="i-sonido" viewBox="0 0 24 24"><path d="M11 5 6.5 9H3.5v6h3l4.5 4zM15.5 9a4.2 4.2 0 0 1 0 6M18.5 6a8.5 8.5 0 0 1 0 12"/></symbol>
+      <symbol id="i-silencio" viewBox="0 0 24 24"><path d="M11 5 6.5 9H3.5v6h3l4.5 4zM16 9.5l5 5M21 9.5l-5 5"/></symbol>
+      <symbol id="i-trofeo" viewBox="0 0 24 24"><path d="M8 21h8M12 16.5V21M7 3.5h10V9a5 5 0 0 1-10 0zM17 5h3v1.5A3.5 3.5 0 0 1 16.6 10M7 5H4v1.5A3.5 3.5 0 0 0 7.4 10"/></symbol>
+      <symbol id="i-diana" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/></symbol>
+      <symbol id="i-flecha" viewBox="0 0 24 24"><path d="M5 12h14m-5.5-6 6 6-6 6"/></symbol>
+      <symbol id="i-chispa" viewBox="0 0 24 24"><path d="M12 3c.6 4.3 2.7 6.4 7 7-4.3.6-6.4 2.7-7 7-.6-4.3-2.7-6.4-7-7 4.3-.6 6.4-2.7 7-7zM19 16c.3 1.6 1 2.3 2.5 2.5-1.5.3-2.2 1-2.5 2.5-.3-1.5-1-2.2-2.5-2.5 1.5-.2 2.2-.9 2.5-2.5z"/></symbol>
+      <symbol id="i-calendario" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
+      <symbol id="i-voz" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></symbol>
+      <symbol id="i-pausa" viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></symbol>
+      <symbol id="i-saltar" viewBox="0 0 24 24"><path d="M5 5.5v13l9-6.5zM18.5 5v14"/></symbol>
+      <symbol id="i-estrella" viewBox="0 0 24 24"><path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></symbol>
+      <symbol id="i-ojo" viewBox="0 0 24 24"><path d="M2.5 12S6 5 12 5s9.5 7 9.5 7-3.5 7-9.5 7-9.5-7-9.5-7z"/><circle cx="12" cy="12" r="3"/></symbol>
+      <symbol id="i-girar" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8M4 4v4h4M4 13a8 8 0 0 0 14.3 4.9L20 16M20 20v-4h-4"/></symbol>
+    </defs>
+  </svg>
+
+  <a class="saltar" href="#principal">Saltar al contenido</a>
+
+  <div class="app">
+    <aside class="lateral" id="lateral" aria-label="Menú">
+      <a class="marca" href="#/inicio">
+        <img src="img/logo.svg" alt="" width="36" height="36">
+        <span>
+          <strong>PROYECTADA</strong>
+          <small>Estudio para la defensa</small>
+        </span>
+      </a>
+
+      <a class="capsula foco" id="capsula" href="#/progreso" aria-label="Nivel, experiencia y racha"></a>
+
+      <nav class="menu" id="menu">
+        <p class="menu-grupo">Practicar</p>
+        <a href="#/inicio" data-ruta="inicio"><svg class="ic"><use href="#i-inicio"/></svg>Inicio</a>
+        <a href="#/test" data-ruta="test"><svg class="ic"><use href="#i-test"/></svg>Test</a>
+        <a href="#/mesa" data-ruta="mesa"><svg class="ic"><use href="#i-mesa"/></svg>Simulacro de mesa</a>
+        <a href="#/tarjetas" data-ruta="tarjetas"><svg class="ic"><use href="#i-tarjetas"/></svg>Tarjetas</a>
+        <a href="#/preguntas" data-ruta="preguntas"><svg class="ic"><use href="#i-banco"/></svg>Banco de preguntas</a>
+
+        <p class="menu-grupo">Conocer el proyecto</p>
+        <a href="#/codigo" data-ruta="codigo"><svg class="ic"><use href="#i-codigo"/></svg>Código</a>
+        <a href="#/endpoints" data-ruta="endpoints"><svg class="ic"><use href="#i-endpoints"/></svg>Endpoints</a>
+        <a href="#/modelo" data-ruta="modelo"><svg class="ic"><use href="#i-modelo"/></svg>Modelo de datos</a>
+        <a href="#/glosario" data-ruta="glosario"><svg class="ic"><use href="#i-glosario"/></svg>Glosario</a>
+
+        <p class="menu-grupo">Presentar</p>
+        <a href="#/guion" data-ruta="guion"><svg class="ic"><use href="#i-guion"/></svg>Guion de presentación</a>
+        <a href="#/defensa" data-ruta="defensa"><svg class="ic"><use href="#i-defensa"/></svg>Frases y puntos débiles</a>
+
+        <p class="menu-grupo">Seguimiento</p>
+        <a href="#/progreso" data-ruta="progreso"><svg class="ic"><use href="#i-progreso"/></svg>Mi progreso</a>
+        <a href="#/cambios" data-ruta="cambios"><svg class="ic"><use href="#i-cambios"/></svg>Cambios y revisión</a>
+      </nav>
+
+      <div class="lateral-pie">
+        <span class="estado-servidor" id="estadoServidor" title="Estado del servidor local">● conectando…</span>
+      </div>
+    </aside>
+
+    <div class="contenedor">
+      <header class="barra">
+        <button class="boton-icono solo-movil" id="abrirMenu" aria-label="Abrir menú" aria-controls="lateral"><svg class="ic"><use href="#i-menu"/></svg></button>
+        <button class="buscador-falso" id="abrirPaleta" aria-label="Buscar (Ctrl+K)">
+          <svg class="ic"><use href="#i-buscar"/></svg> <span class="texto-buscador">Buscar pantallas, preguntas o archivos…</span>
+          <kbd>Ctrl K</kbd>
+        </button>
+        <div class="barra-derecha">
+          <span class="racha" id="racha" title="Respuestas acertadas seguidas"></span>
+          <button class="boton-icono" id="cambiarSonido" aria-label="Activar o desactivar el sonido" title="Sonido" aria-pressed="false"><svg class="ic"><use href="#i-silencio"/></svg></button>
+          <button class="boton-icono" id="cambiarTema" aria-label="Cambiar tema claro u oscuro" title="Tema claro / oscuro"><svg class="ic"><use href="#i-tema"/></svg></button>
+        </div>
+      </header>
+
+      <main id="principal" class="principal" tabindex="-1"></main>
+    </div>
+  </div>
+
+  <!-- Barra inferior en el móvil -->
+  <nav class="nav-inferior" id="navInferior" aria-label="Accesos rápidos">
+    <a href="#/inicio" data-ruta="inicio"><svg class="ic"><use href="#i-inicio"/></svg><span>Inicio</span></a>
+    <a href="#/test" data-ruta="test"><svg class="ic"><use href="#i-test"/></svg><span>Test</span></a>
+    <a href="#/mesa" data-ruta="mesa"><svg class="ic"><use href="#i-mesa"/></svg><span>Mesa</span></a>
+    <a href="#/tarjetas" data-ruta="tarjetas"><svg class="ic"><use href="#i-tarjetas"/></svg><span>Tarjetas</span></a>
+    <button type="button" id="abrirMenuInferior" aria-controls="lateral"><svg class="ic"><use href="#i-menu"/></svg><span>Más</span></button>
+  </nav>
+
+  <div class="velo" id="velo" hidden></div>
+
+  <dialog class="paleta" id="paleta" aria-label="Buscar">
+    <input type="search" id="paletaTexto" placeholder="Escribe para buscar… (Esc para cerrar)" autocomplete="off">
+    <ul id="paletaLista" role="listbox"></ul>
+    <p class="paleta-ayuda"><kbd>↑</kbd><kbd>↓</kbd> moverse · <kbd>Enter</kbd> abrir · <kbd>Esc</kbd> cerrar</p>
+  </dialog>
+
+  <div class="avisos" id="avisos" aria-live="polite"></div>
+
+  <script src="js/datos/areas.js"></script>
+  <script src="js/datos/preguntas.js"></script>
+  <script src="js/datos/preguntas-codigo.js"></script>
+  <script src="js/datos/abiertas.js"></script>
+  <script src="js/datos/glosario.js"></script>
+  <script src="js/datos/guion.js"></script>
+  <script src="js/datos/archivos.js"></script>
+  <script src="js/resaltado.js"></script>
+  <script src="js/efectos.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

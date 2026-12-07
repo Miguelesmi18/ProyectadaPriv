@@ -1,0 +1,168 @@
+<resources>
+    <string name="app_name">Proyectada</string>
+    <string name="eslogan">Organitza. Col·labora. Lliura.</string>
+
+    <!-- M02 · Inici de sessió -->
+    <string name="login_titulo">Inicia sessió</string>
+    <string name="login_subtitulo">Accedeix amb el teu usuari de l\'equip</string>
+    <string name="login_usuario">Usuari</string>
+    <string name="login_password">Contrasenya</string>
+    <string name="login_entrar">Entra</string>
+    <string name="login_ayuda">Sense accés? Demana a un administrador que restableixi la teva contrasenya.</string>
+    <string name="login_faltan_datos">Escriu l\'usuari i la contrasenya</string>
+    <string name="login_incorrecto">Usuari o contrasenya incorrectes</string>
+
+    <!-- Idiomes -->
+    <string name="idioma">Idioma</string>
+    <string name="idioma_ca_corto">CA</string>
+    <string name="idioma_es_corto">ES</string>
+    <string name="idioma_en_corto">EN</string>
+    <string name="idioma_ca">Català</string>
+    <string name="idioma_es">Castellano</string>
+    <string name="idioma_en">English</string>
+
+    <!-- Barra de navegació -->
+    <string name="nav_tareas">Tasques</string>
+    <string name="nav_proyectos">Projectes</string>
+    <string name="nav_resumen">Resum</string>
+    <string name="nav_perfil">Perfil</string>
+
+    <!-- M03 · Les meves tasques i M12 · Tasques (administrador) -->
+    <string name="tareas_titulo_tecnico">Les meves tasques</string>
+    <string name="tareas_titulo_admin">Tasques</string>
+    <string name="tareas_subtitulo_tecnico">Les teves tasques en %1$d projectes</string>
+    <string name="tareas_subtitulo_tecnico_uno">Les teves tasques en 1 projecte</string>
+    <string name="tareas_subtitulo_admin">Totes les tasques · només lectura</string>
+    <string name="tareas_hoy_llevas">Avui portes</string>
+    <string name="tareas_semana">Setmana: %1$s</string>
+    <string name="tareas_abiertas">Tasques obertes</string>
+    <string name="tareas_bloqueadas_hechas">Bloquejades: %1$d · Fetes: %2$d</string>
+    <string name="tareas_vacia">No hi ha tasques en aquest filtre</string>
+    <string name="filtro_todas">Totes (%1$d)</string>
+    <string name="filtro_bloqueadas">Bloquejades</string>
+
+    <!-- Estats d'una tasca -->
+    <string name="estado_por_hacer">Per fer</string>
+    <string name="estado_en_progreso">En curs</string>
+    <string name="estado_en_revision">En revisió</string>
+    <string name="estado_hecho">Fet</string>
+    <string name="estado_bloqueada">Bloquejada</string>
+
+    <!-- Estats d'un projecte -->
+    <string name="proyecto_planificado">Planificat</string>
+    <string name="proyecto_en_curso">En curs</string>
+    <string name="proyecto_finalizado">Finalitzat</string>
+    <string name="proyecto_cancelado">Cancel·lat</string>
+
+    <!-- Textos de les files -->
+    <string name="vence">venç %1$s</string>
+    <string name="cerrada">tancada %1$s</string>
+    <string name="espera_a">espera %1$s</string>
+    <string name="sin_fecha">sense data</string>
+    <string name="horas_de">%1$s / %2$s</string>
+
+    <!-- M04 · Detall de la tasca -->
+    <string name="detalle_titulo">Detall de la tasca</string>
+    <string name="detalle_ver_tablero">Tauler</string>
+    <string name="detalle_estado">Estat</string>
+    <string name="detalle_tus_estimadas">Les teves estimades</string>
+    <string name="detalle_tus_horas">Les teves hores</string>
+    <string name="detalle_estimadas">Estimades</string>
+    <string name="detalle_horas_reales">Hores reals</string>
+    <string name="detalle_restantes">Restants</string>
+    <string name="detalle_registrar_horas">+ Registra hores</string>
+    <string name="detalle_descripcion">Descripció</string>
+    <string name="detalle_sin_descripcion">Sense descripció.</string>
+    <string name="detalle_subtarea">Subtasca · %1$d/1</string>
+    <string name="detalle_depende_de">Depèn de · %1$d</string>
+    <string name="detalle_bloqueada">Bloquejada</string>
+    <string name="detalle_espera_a">Espera %1$d tasques</string>
+    <string name="detalle_espera_a_uno">Espera 1 tasca</string>
+    <string name="detalle_se_desbloquea">Quan estigui a Fet, es desbloqueja aquesta tasca</string>
+    <string name="detalle_aviso_bloqueo">En curs, En revisió i Fet s\'activen quan s\'acabin les tasques prèvies.</string>
+    <string name="detalle_solo_lectura">Només lectura: no pots canviar aquesta tasca.</string>
+    <string name="detalle_estado_cambiado">Estat canviat</string>
+
+    <!-- M05 · Registrar hores -->
+    <string name="registrar_titulo">Registra hores</string>
+    <string name="registrar_fecha">Data</string>
+    <string name="registrar_hoy">Avui, %1$s</string>
+    <string name="registrar_horas_dedicadas">Hores dedicades</string>
+    <string name="registrar_menos">−</string>
+    <string name="registrar_mas">+</string>
+    <string name="registrar_05">0,5 h</string>
+    <string name="registrar_1">1 h</string>
+    <string name="registrar_2">2 h</string>
+    <string name="registrar_4">4 h</string>
+    <string name="registrar_comentario">Comentari (opcional)</string>
+    <string name="registrar_comentario_hint">Què has fet?</string>
+    <string name="registrar_guardar">Desa les hores</string>
+    <string name="registrar_cancelar">Cancel·la</string>
+    <string name="registrar_guardadas">Hores desades</string>
+    <string name="registrar_fecha_futura">La data no pot ser futura</string>
+
+    <!-- M06 · Projectes i M10 · Projectes (administrador) -->
+    <string name="proyectos_titulo">Projectes</string>
+    <string name="proyectos_subtitulo_tecnico">Ets membre de %1$d projectes</string>
+    <string name="proyectos_subtitulo_tecnico_uno">Ets membre d\'un projecte</string>
+    <string name="proyectos_subtitulo_admin">Progrés · tots els projectes</string>
+    <string name="proyectos_solo_lectura">Només lectura</string>
+    <string name="proyectos_en_curso">Projectes en curs</string>
+    <string name="proyectos_tareas_bloqueadas">Tasques bloquejades</string>
+    <string name="proyectos_todos">Tots</string>
+    <string name="proyectos_tareas">Tasques: %1$d/%2$d</string>
+    <string name="proyectos_fechas">%1$s → %2$s</string>
+    <string name="proyectos_vacia">No hi ha projectes</string>
+    <string name="porcentaje">%1$d %%</string>
+
+    <!-- M07 · Tauler -->
+    <string name="tablero_titulo">%1$s · Tauler</string>
+    <string name="tablero_subtitulo">%1$d tasques · %2$d %% completat</string>
+    <string name="tablero_columna">%1$s %2$d</string>
+    <string name="tablero_horas">Hores: %1$s estimades · %2$s reals</string>
+    <string name="tablero_costes">Pressupost: %1$s · Cost real: %2$s</string>
+
+    <!-- M08 · Resum -->
+    <string name="resumen_titulo">Resum</string>
+    <string name="resumen_subtitulo_tecnico">Les teves estadístiques</string>
+    <string name="resumen_subtitulo_admin">Tots els projectes · només lectura</string>
+    <string name="resumen_semana">Setmana</string>
+    <string name="resumen_mes">Mes</string>
+    <string name="resumen_total">Total</string>
+    <string name="resumen_horas">Hores</string>
+    <string name="resumen_tareas_hechas">Tasques fetes</string>
+    <string name="resumen_media_diaria">Mitjana diària</string>
+    <string name="resumen_desviacion">Desviació</string>
+    <string name="resumen_ultimos_7_dias">Últims 7 dies</string>
+    <string name="resumen_tareas_por_estado">Tasques per estat</string>
+    <string name="resumen_tareas_finalizadas">Tasques finalitzades</string>
+    <string name="resumen_leyenda">Verd: dins del que s\'havia estimat · Vermell: ha superat les hores estimades</string>
+    <string name="resumen_sin_finalizadas">Encara no hi ha tasques finalitzades</string>
+    <string name="resumen_tareas_abiertas">Tasques obertes</string>
+    <string name="resumen_horas_reales">Hores reals</string>
+    <string name="resumen_bloqueadas">Bloquejades</string>
+    <string name="resumen_dia_lunes">Dl</string>
+    <string name="resumen_dia_martes">Dt</string>
+    <string name="resumen_dia_miercoles">Dc</string>
+    <string name="resumen_dia_jueves">Dj</string>
+    <string name="resumen_dia_viernes">Dv</string>
+    <string name="resumen_dia_sabado">Ds</string>
+    <string name="resumen_dia_domingo">Dg</string>
+
+    <!-- M09 · Perfil -->
+    <string name="perfil_titulo">Perfil</string>
+    <string name="perfil_rol_admin">Administrador</string>
+    <string name="perfil_rol_tecnico">Tècnic</string>
+    <string name="perfil_datos_locales">Dades locals (carpeta files)</string>
+    <string name="perfil_cerrar_sesion">Tanca la sessió</string>
+    <string name="perfil_tamano">%1$d B</string>
+
+    <!-- Errors de l'API -->
+    <string name="error_conexion">No es pot connectar amb l\'API</string>
+    <string name="error_sesion">La sessió ha caducat: torna a iniciar sessió</string>
+    <string name="error_permiso">No tens permís per fer aquesta acció</string>
+    <string name="error_tarea_bloqueada">La tasca està bloquejada: abans s\'han d\'acabar les tasques prèvies</string>
+    <string name="error_datos">Les dades no són vàlides</string>
+    <string name="error_no_encontrado">No s\'ha trobat</string>
+    <string name="error_desconocido">Error de l\'API</string>
+</resources>

@@ -1,0 +1,102 @@
+<resources>
+    <!-- Tema de la app: claro y sin barra de título (cada pantalla tiene la suya) -->
+    <style name="Theme.ProyectadaMobileApp" parent="Theme.AppCompat.Light.NoActionBar">
+        <item name="colorPrimary">@color/azul_proyecta</item>
+        <item name="colorPrimaryDark">@color/azul_proyecta</item>
+        <item name="colorAccent">@color/azul_proyecta</item>
+        <item name="android:windowBackground">@color/blanco</item>
+        <item name="android:statusBarColor">@color/blanco</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+
+    <!-- Estilos que se repiten en las pantallas: así los tamaños, colores y fuentes
+         están en un solo sitio, en los recursos (REGLA-0489-015).
+         "Proyectada" es el estilo base del que heredan los demás por el nombre (Proyectada.X) -->
+    <style name="Proyectada" />
+
+    <style name="Proyectada.Titulo">
+        <item name="android:fontFamily">@font/montserrat_bold</item>
+        <item name="android:textColor">@color/tinta</item>
+        <item name="android:textSize">24sp</item>
+    </style>
+
+    <style name="Proyectada.TituloBarra">
+        <item name="android:fontFamily">@font/montserrat_bold</item>
+        <item name="android:textColor">@color/tinta</item>
+        <item name="android:textSize">18sp</item>
+    </style>
+
+    <style name="Proyectada.Texto">
+        <item name="android:fontFamily">@font/inter_regular</item>
+        <item name="android:textColor">@color/tinta</item>
+        <item name="android:textSize">@dimen/texto_normal</item>
+    </style>
+
+    <style name="Proyectada.Subtitulo">
+        <item name="android:fontFamily">@font/inter_regular</item>
+        <item name="android:textColor">@color/grafito</item>
+        <item name="android:textSize">@dimen/texto_secundario</item>
+    </style>
+
+    <style name="Proyectada.Seccion">
+        <item name="android:fontFamily">@font/inter_semibold</item>
+        <item name="android:textColor">@color/grafito</item>
+        <item name="android:textSize">11sp</item>
+        <item name="android:textAllCaps">true</item>
+        <item name="android:layout_marginTop">@dimen/separacion_grande</item>
+        <item name="android:layout_marginBottom">@dimen/separacion_pequena</item>
+    </style>
+
+    <style name="Proyectada.Boton">
+        <item name="android:background">@drawable/bg_boton</item>
+        <item name="android:textColor">@color/blanco</item>
+        <item name="android:fontFamily">@font/inter_semibold</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:stateListAnimator">@null</item>
+        <item name="android:minHeight">48dp</item>
+    </style>
+
+    <style name="Proyectada.Chip">
+        <item name="android:background">@drawable/bg_chip</item>
+        <item name="android:textColor">@color/grafito</item>
+        <item name="android:fontFamily">@font/inter_medium</item>
+        <item name="android:textSize">@dimen/texto_secundario</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:stateListAnimator">@null</item>
+        <item name="android:minHeight">0dp</item>
+        <item name="android:minWidth">0dp</item>
+        <item name="android:paddingStart">14dp</item>
+        <item name="android:paddingEnd">14dp</item>
+        <item name="android:paddingTop">7dp</item>
+        <item name="android:paddingBottom">7dp</item>
+        <item name="android:layout_marginEnd">8dp</item>
+        <item name="android:layout_marginBottom">@dimen/separacion_pequena</item>
+    </style>
+
+    <style name="Proyectada.Nav">
+        <item name="android:background">@null</item>
+        <item name="android:textColor">@color/grafito</item>
+        <item name="android:fontFamily">@font/inter_medium</item>
+        <item name="android:textSize">@dimen/texto_pequeno</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:stateListAnimator">@null</item>
+    </style>
+
+    <style name="Proyectada.Etiqueta">
+        <item name="android:fontFamily">@font/inter_medium</item>
+        <item name="android:textSize">@dimen/texto_pequeno</item>
+        <item name="android:paddingStart">10dp</item>
+        <item name="android:paddingEnd">10dp</item>
+        <item name="android:paddingTop">3dp</item>
+        <item name="android:paddingBottom">3dp</item>
+    </style>
+
+    <style name="Proyectada.Avatar">
+        <item name="android:background">@drawable/bg_avatar</item>
+        <item name="android:fontFamily">@font/inter_semibold</item>
+        <item name="android:textColor">@color/tinta</item>
+        <item name="android:textSize">@dimen/texto_pequeno</item>
+        <item name="android:gravity">center</item>
+    </style>
+</resources>

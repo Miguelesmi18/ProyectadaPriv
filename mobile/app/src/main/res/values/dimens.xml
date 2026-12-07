@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Medidas que se repiten en los layouts, los fondos y los estilos (REGLA-0489-015):
+     se cambian en un solo sitio. Las que salen una o dos veces se quedan en su layout. -->
+<resources>
+    <!-- Márgenes de las pantallas -->
+    <dimen name="margen_pantalla">16dp</dimen>
+    <dimen name="margen_pantalla_arriba">20dp</dimen>
+    <dimen name="margen_cabecera_volver">4dp</dimen>
+    <dimen name="hueco_tarjetas">6dp</dimen>
+
+    <!-- Separación vertical entre elementos, de menor a mayor -->
+    <dimen name="separacion_mini">4dp</dimen>
+    <dimen name="separacion_muy_pequena">6dp</dimen>
+    <dimen name="separacion_pequena">8dp</dimen>
+    <dimen name="separacion_media_pequena">10dp</dimen>
+    <dimen name="separacion_media">12dp</dimen>
+    <dimen name="separacion_media_grande">14dp</dimen>
+    <dimen name="separacion">16dp</dimen>
+    <dimen name="separacion_grande">20dp</dimen>
+    <dimen name="separacion_muy_grande">24dp</dimen>
+
+    <!-- Relleno interior de tarjetas y campos -->
+    <dimen name="relleno_tarjeta_pequeno">12dp</dimen>
+    <dimen name="relleno_tarjeta_medio">14dp</dimen>
+    <dimen name="relleno_tarjeta">16dp</dimen>
+    <dimen name="relleno_campo">16dp</dimen>
+
+    <!-- Botones, campos y barras -->
+    <dimen name="alto_boton">52dp</dimen>
+    <dimen name="tamano_boton_icono">48dp</dimen>
+    <dimen name="alto_barra_navegacion">64dp</dimen>
+    <dimen name="alto_barra_progreso">6dp</dimen>
+    <dimen name="alto_grafico">120dp</dimen>
+    <dimen name="ancho_barra_grafico">18dp</dimen>
+
+    <!-- Líneas, bordes y esquinas -->
+    <dimen name="grosor_linea">1dp</dimen>
+    <dimen name="grosor_borde">1dp</dimen>
+    <dimen name="radio_boton">12dp</dimen>
+    <dimen name="radio_chip">20dp</dimen>
+
+    <!-- Tamaños de texto -->
+    <dimen name="texto_grafico">10sp</dimen>
+    <dimen name="texto_pequeno">12sp</dimen>
+    <dimen name="texto_secundario">13sp</dimen>
+    <dimen name="texto_normal">14sp</dimen>
+    <dimen name="texto_grande">16sp</dimen>
+    <dimen name="texto_titulo">22sp</dimen>
+</resources>

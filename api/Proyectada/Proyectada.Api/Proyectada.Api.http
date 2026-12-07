@@ -1,0 +1,443 @@
+### =====================================================================
+### Pruebas de la API Proyectada desde Visual Studio
+### 1) Ejecuta la API (perfil "http").  2) Pulsa "Send request" en cada bloque, en orden.
+### Usa la base gespro_dam01 del servidor del centro recién cargada con gestion_proyectos.sql (datos de prueba).
+### Lo esperado va en el comentario de cada petición.
+### =====================================================================
+
+@api = http://localhost:5080/api
+
+### --------------------------- AUTENTICACIÓN ---------------------------
+
+# @name loginAdmin
+# 200 + token (ADMIN desde escritorio)
+POST {{api}}/auth/login
+Content-Type: application/json
+
+{ "usuario": "admin", "password": "Admin1234!", "cliente": "ESCRITORIO" }
+
+###
+@admin = {{loginAdmin.response.body.$.token}}
+
+# @name loginLaura
+# 200 + token (TECNICO desde móvil)
+POST {{api}}/auth/login
+Content-Type: application/json
+
+{ "usuario": "laura", "password": "Usuario1234!", "cliente": "MOVIL" }
+
+###
+@laura = {{loginLaura.response.body.$.token}}
+
+# @name loginAdminMovil
+# 200 (ADMIN en el móvil: solo lectura)
+POST {{api}}/auth/login
+Content-Type: application/json
+
+{ "usuario": "marta", "password": "Admin1234!", "cliente": "MOVIL" }
+
+###
+@adminMovil = {{loginAdminMovil.response.body.$.token}}
+
+### 403: un técnico no puede entrar en el escritorio
+POST {{api}}/auth/login
+Content-Type: application/json
+
+{ "usuario": "pau", "password": "Usuario1234!", "cliente": "ESCRITORIO" }
+
+### 401: contraseña mal (mismo mensaje que usuario inexistente)
+POST {{api}}/auth/login
+Content-Type: application/json
+
+{ "usuario": "laura", "password": "mal" }
+
+### 200: quién soy
+GET {{api}}/auth/me
+Authorization: Bearer {{laura}}
+
+### 401: sin token
+GET {{api}}/proyectos
+
+### ------------------------------ ROLES --------------------------------
+
+### 200: [ADMIN, TECNICO]
+GET {{api}}/roles
+Authorization: Bearer {{admin}}
+
+### ----------------------------- USUARIOS ------------------------------
+
+### 200: 5 usuarios
+GET {{api}}/usuarios
+Authorization: Bearer {{admin}}
+
+### 200: solo técnicos activos
+GET {{api}}/usuarios?activo=true&rol=TECNICO
+Authorization: Bearer {{admin}}
+
+### 403: un técnico no lista usuarios
+GET {{api}}/usuarios
+Authorization: Bearer {{laura}}
+
+### 200: Laura se ve a sí misma
+GET {{api}}/usuarios/2
+Authorization: Bearer {{laura}}
+
+### 403: Laura no puede ver a Pau
+GET {{api}}/usuarios/3
+Authorization: Bearer {{laura}}
+
+# @name altaUsuario
+# 201: alta de un técnico (D04)
+POST {{api}}/usuarios
+Authorization: Bearer {{admin}}
+Content-Type: application/json
+
+{ "usuario": "jordi", "nombre": "Jordi", "apellidos": "Puig", "email": null, "password": "Prueba1234!", "rol": "TECNICO", "costeHora": 20 }
+
+###
+@idJordi = {{altaUsuario.response.body.$.idUsuario}}
+
+### 409: nombre de usuario repetido
+POST {{api}}/usuarios
+Authorization: Bearer {{admin}}
+Content-Type: application/json
+
+{ "usuario": "jordi", "nombre": "Otro", "apellidos": "Puig", "password": "Prueba1234!", "rol": "TECNICO", "costeHora": 20 }
+
+### 400: contraseña que no cumple la política
+POST {{api}}/usuarios
+Authorization: Bearer {{admin}}
+Content-Type: application/json
+
+{ "usuario": "debil", "nombre": "D", "apellidos": "D", "password": "1234", "rol": "TECNICO", "costeHora": 0 }
+
+### 403: el ADMIN desde el móvil no puede dar de alta
+POST {{api}}/usuarios
+Authorization: Bearer {{adminMovil}}
+Content-Type: application/json
+
+{ "usuario": "x", "nombre": "X", "apellidos": "X", "password": "Prueba1234!", "rol": "TECNICO", "costeHora": 0 }
+
+### 200: editar (D12)
+PUT {{api}}/usuarios/{{idJordi}}
+Authorization: Bearer {{admin}}
+Content-Type: application/json
+
+{ "usuario": "jordi", "nombre": "Jordi", "apellidos": "Puig Vila", "email": "jordi@proyectada.com", "rol": "TECNICO", "costeHora": 24 }
+
+### 409: Laura es miembro de proyectos, no puede pasar a ADMIN
+PUT {{api}}/usuarios/2
+Authorization: Bearer {{admin}}
+Content-Type: application/json
+
+{ "usuario": "laura", "nombre": "Laura", "apellidos": "Martín", "email": "laura@proyectada.com", "rol": "ADMIN", "costeHora": 25 }
+
+### 200: { passwordTemporal } (se muestra una sola vez)
+POST {{api}}/usuarios/{{idJordi}}/restablecer-password
+Authorization: Bearer {{admin}}
+
+### 204: desactivar (no borra)
+DELETE {{api}}/usuarios/{{idJordi}}
+Authorization: Bearer {{admin}}
+
+### 200: tareas de Laura (1, 2 y 4)
+GET {{api}}/usuarios/2/tareas
+Authorization: Bearer {{laura}}
+
+### 200: horas de Laura en octubre
+GET {{api}}/usuarios/2/horas?desde=2026-10-01&hasta=2026-10-31
+Authorization: Bearer {{laura}}
+
+### ----------------------------- PROYECTOS -----------------------------
+
+### 200: el ADMIN ve los 2 proyectos
+GET {{api}}/proyectos
+Authorization: Bearer {{admin}}
+
+### 200: Laura solo ve "Portal de cursos"
+GET {{api}}/proyectos
+Authorization: Bearer {{laura}}
+
+### 403: Laura no es miembro del proyecto 2
+GET {{api}}/proyectos/2
+Authorization: Bearer {{laura}}
+
+# @name nuevoProyecto
+# 201: crear (D10) con Laura y Pau
+POST {{api}}/proyectos
+Authorization: Bearer {{admin}}
+Content-Type: application/json
+
+{ "nombre": "App de reservas", "descripcion": "Proyecto de prueba", "fechaInicio": "2026-11-02", "fechaFin": "2026-12-18", "miembros": [2, 3] }
+
+###
+@idProy = {{nuevoProyecto.response.body.$.idProyecto}}
+
+### 400: fecha fin anterior a inicio
+POST {{api}}/proyectos
+Authorization: Bearer {{admin}}
+Content-Type: application/json
+
+{ "nombre": "Mal", "fechaInicio": "2026-11-10", "fechaFin": "2026-11-01" }
+
+### 400: un ADMIN no puede ser miembro
+POST {{api}}/proyectos
+Authorization: Bearer {{admin}}
+Content-Type: application/json
+
+{ "nombre": "Mal", "fechaInicio": "2026-11-10", "miembros": [1] }
+
+### 200: editar (D13): pasa a EN_CURSO y miembros Laura y Nerea
+PUT {{api}}/proyectos/{{idProy}}
+Authorization: Bearer {{admin}}
+Content-Type: application/json
+
+{ "nombre": "App de reservas", "descripcion": "Editado", "fechaInicio": "2026-11-02", "fechaFin": "2026-12-18", "estado": "EN_CURSO", "miembros": [2, 4] }
+
+### 200: miembros
+GET {{api}}/proyectos/{{idProy}}/miembros
+Authorization: Bearer {{admin}}
+
+### 201: añadir a Pau
+POST {{api}}/proyectos/{{idProy}}/miembros
+Authorization: Bearer {{admin}}
+Content-Type: application/json
+
+{ "idUsuario": 3 }
+
+### 409: ya es miembro
+POST {{api}}/proyectos/{{idProy}}/miembros
+Authorization: Bearer {{admin}}
+Content-Type: application/json
+
+{ "idUsuario": 3 }
+
+### 204: quitar a Pau
+DELETE {{api}}/proyectos/{{idProy}}/miembros/3
+Authorization: Bearer {{admin}}
+
+### 409: Pau tiene tareas en el proyecto 1
+DELETE {{api}}/proyectos/1/miembros/3
+Authorization: Bearer {{admin}}
+
+### 200: tareas del proyecto 1 (3 y 4 con bloqueada = true)
+GET {{api}}/proyectos/1/tareas
+Authorization: Bearer {{laura}}
+
+### 200: resumen con presupuesto 1164 y costeReal 350.5 (ADMIN)
+GET {{api}}/proyectos/1/resumen
+Authorization: Bearer {{admin}}
+
+### 200: el mismo resumen sin presupuesto ni costes (técnico)
+GET {{api}}/proyectos/1/resumen
+Authorization: Bearer {{laura}}
+
+### ------------------------------ TAREAS -------------------------------
+
+### 200: todas las tareas (ADMIN, M12)
+GET {{api}}/tareas?idProyecto=1
+Authorization: Bearer {{adminMovil}}
+
+### 200: detalle con dependencias, subtarea y horas
+GET {{api}}/tareas/2
+Authorization: Bearer {{laura}}
+
+# @name nuevaTarea
+# 201: crear tarea (D07)
+POST {{api}}/tareas
+Authorization: Bearer {{admin}}
+Content-Type: application/json
+
+{ "idProyecto": {{idProy}}, "titulo": "Pantalla de reservas", "descripcion": "texto o sobre cifrado", "prioridad": "ALTA", "fechaInicioPrev": "2026-11-03", "fechaFinPrev": "2026-11-10" }
+
+###
+@idT1 = {{nuevaTarea.response.body.$.idTarea}}
+
+# @name nuevaTarea2
+POST {{api}}/tareas
+Authorization: Bearer {{admin}}
+Content-Type: application/json
+
+{ "idProyecto": {{idProy}}, "titulo": "Pruebas de reservas", "prioridad": "MEDIA" }
+
+###
+@idT2 = {{nuevaTarea2.response.body.$.idTarea}}
+
+### 200: editar
+PUT {{api}}/tareas/{{idT1}}
+Authorization: Bearer {{admin}}
+Content-Type: application/json
+
+{ "titulo": "Pantalla de reservas (v2)", "descripcion": "editada", "prioridad": "ALTA", "fechaInicioPrev": "2026-11-03", "fechaFinPrev": "2026-11-12", "fechaFinReal": null }
+
+### 200: asignar a Laura 6 h (es miembro del proyecto nuevo)
+PUT {{api}}/tareas/{{idT1}}/asignaciones/2
+Authorization: Bearer {{admin}}
+Content-Type: application/json
+
+{ "horasEstimadas": 6 }
+
+### 400: Pau ya no es miembro del proyecto nuevo
+PUT {{api}}/tareas/{{idT1}}/asignaciones/3
+Authorization: Bearer {{admin}}
+Content-Type: application/json
+
+{ "horasEstimadas": 2 }
+
+### 200: asignaciones
+GET {{api}}/tareas/{{idT1}}/asignaciones
+Authorization: Bearer {{laura}}
+
+### 201: la tarea 2 depende de la 1
+POST {{api}}/tareas/{{idT2}}/dependencias
+Authorization: Bearer {{admin}}
+Content-Type: application/json
+
+{ "idTareaPrevia": {{idT1}} }
+
+### 409: ciclo (la 1 dependería de la 2)
+POST {{api}}/tareas/{{idT1}}/dependencias
+Authorization: Bearer {{admin}}
+Content-Type: application/json
+
+{ "idTareaPrevia": {{idT2}} }
+
+### 200: dependencias de la tarea 2
+GET {{api}}/tareas/{{idT2}}/dependencias
+Authorization: Bearer {{admin}}
+
+### 409: la tarea 3 está bloqueada (su previa, la 2, no está HECHO)
+PATCH {{api}}/tareas/3/estado
+Authorization: Bearer {{admin}}
+Content-Type: application/json
+
+{ "estado": "EN_PROGRESO" }
+
+### 200: Laura pasa su tarea a EN_PROGRESO desde el móvil
+PATCH {{api}}/tareas/{{idT1}}/estado
+Authorization: Bearer {{laura}}
+Content-Type: application/json
+
+{ "estado": "EN_PROGRESO" }
+
+### 403: el ADMIN en el móvil no cambia estados
+PATCH {{api}}/tareas/{{idT1}}/estado
+Authorization: Bearer {{adminMovil}}
+Content-Type: application/json
+
+{ "estado": "HECHO" }
+
+### ----------------------------- SUBTAREA ------------------------------
+
+### 201: crear subtarea
+POST {{api}}/tareas/{{idT1}}/subtarea
+Authorization: Bearer {{admin}}
+Content-Type: application/json
+
+{ "titulo": "Validar formulario" }
+
+### 409: ya tiene una
+POST {{api}}/tareas/{{idT1}}/subtarea
+Authorization: Bearer {{admin}}
+Content-Type: application/json
+
+{ "titulo": "Otra" }
+
+### 200: Laura la marca como completada
+PUT {{api}}/tareas/{{idT1}}/subtarea
+Authorization: Bearer {{laura}}
+Content-Type: application/json
+
+{ "completada": true }
+
+### 403: Laura no puede cambiar el título
+PUT {{api}}/tareas/{{idT1}}/subtarea
+Authorization: Bearer {{laura}}
+Content-Type: application/json
+
+{ "titulo": "Otro título" }
+
+### 200
+GET {{api}}/tareas/{{idT1}}/subtarea
+Authorization: Bearer {{laura}}
+
+### 204
+DELETE {{api}}/tareas/{{idT1}}/subtarea
+Authorization: Bearer {{admin}}
+
+### ------------------------------- HORAS -------------------------------
+
+# @name imputar
+# 201: Laura imputa 2,5 h
+POST {{api}}/registros-horas
+Authorization: Bearer {{laura}}
+Content-Type: application/json
+
+{ "idTarea": {{idT1}}, "fecha": "2026-10-28", "horas": 2.5, "comentario": "Maquetación" }
+
+###
+@idReg = {{imputar.response.body.$.idRegistro}}
+
+### 403: el ADMIN no imputa horas
+POST {{api}}/registros-horas
+Authorization: Bearer {{admin}}
+Content-Type: application/json
+
+{ "idTarea": {{idT1}}, "fecha": "2026-10-28", "horas": 1 }
+
+### 403: Laura no tiene asignada la tarea 3
+POST {{api}}/registros-horas
+Authorization: Bearer {{laura}}
+Content-Type: application/json
+
+{ "idTarea": 3, "fecha": "2026-10-28", "horas": 1 }
+
+### 400: más de 24 h
+POST {{api}}/registros-horas
+Authorization: Bearer {{laura}}
+Content-Type: application/json
+
+{ "idTarea": {{idT1}}, "fecha": "2026-10-28", "horas": 25 }
+
+### 200: corregir
+PUT {{api}}/registros-horas/{{idReg}}
+Authorization: Bearer {{laura}}
+Content-Type: application/json
+
+{ "fecha": "2026-10-28", "horas": 3, "comentario": "Maquetación y estilos" }
+
+### 200: horas de la tarea
+GET {{api}}/tareas/{{idT1}}/horas
+Authorization: Bearer {{admin}}
+
+### 409: no se puede quitar la asignación con horas
+DELETE {{api}}/tareas/{{idT1}}/asignaciones/2
+Authorization: Bearer {{admin}}
+
+### 409: no se puede borrar una tarea con horas
+DELETE {{api}}/tareas/{{idT1}}
+Authorization: Bearer {{admin}}
+
+### 200: el proyecto tiene horas → no se borra, pasa a CANCELADO
+DELETE {{api}}/proyectos/{{idProy}}
+Authorization: Bearer {{admin}}
+
+### 204: borrar el registro de horas
+DELETE {{api}}/registros-horas/{{idReg}}
+Authorization: Bearer {{laura}}
+
+### 204: quitar dependencia, asignación y tarea 2
+DELETE {{api}}/tareas/{{idT2}}/dependencias/{{idT1}}
+Authorization: Bearer {{admin}}
+
+###
+DELETE {{api}}/tareas/{{idT1}}/asignaciones/2
+Authorization: Bearer {{admin}}
+
+###
+DELETE {{api}}/tareas/{{idT2}}
+Authorization: Bearer {{admin}}
+
+### 204: ya sin horas, el proyecto se borra de verdad
+DELETE {{api}}/proyectos/{{idProy}}
+Authorization: Bearer {{admin}}

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Esta parte es de información externa que no sale en los vídeos -->
+<!-- Por qué: un fondo <shape> da los colores y las esquinas redondeadas del manual de identidad (en clase solo Color.RED) -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <solid android:color="@color/fondo_por_hacer" />
+    <stroke android:width="@dimen/grosor_borde" android:color="@color/estado_por_hacer" />
+    <corners android:radius="@dimen/radio_chip" />
+</shape>

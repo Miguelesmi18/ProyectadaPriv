@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- M06 · Proyectos (técnico) y M10 · Progreso de proyectos (administrador, solo lectura) -->
+<!-- Esta parte es de información externa que no sale en los vídeos:
+     fitsSystemWindows deja el hueco de la barra de estado y de la de gestos
+     Por qué: desde Android 15 las pantallas se dibujan por debajo de las barras del sistema -->
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:fitsSystemWindows="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="@dimen/margen_pantalla"
+        android:paddingTop="@dimen/margen_pantalla_arriba"
+        android:paddingEnd="@dimen/margen_pantalla">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                style="@style/Proyectada.Titulo"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/proyectos_titulo" />
+
+            <TextView
+                android:id="@+id/LblProyectosSubtitulo"
+                style="@style/Proyectada.Subtitulo"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content" />
+
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/LblProyectosSoloLectura"
+            style="@style/Proyectada.Etiqueta"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_insignia"
+            android:text="@string/proyectos_solo_lectura"
+            android:textColor="@color/azul_proyecta"
+            android:visibility="gone" />
+
+    </LinearLayout>
+
+    <!-- Solo el ADMIN: datos de todos los proyectos -->
+    <LinearLayout
+        android:id="@+id/LayProyectosAdmin"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/separacion"
+        android:orientation="horizontal"
+        android:paddingStart="@dimen/margen_pantalla"
+        android:paddingEnd="@dimen/margen_pantalla"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="@dimen/hueco_tarjetas"
+            android:layout_weight="1"
+            android:background="@drawable/bg_tarjeta_gris"
+            android:orientation="vertical"
+            android:padding="@dimen/relleno_tarjeta_pequeno">
+
+            <TextView
+                style="@style/Proyectada.Subtitulo"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/proyectos_en_curso"
+                android:textSize="@dimen/texto_pequeno" />
+
+            <TextView
+                android:id="@+id/LblProyectosEnCurso"
+                style="@style/Proyectada.Titulo"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/hueco_tarjetas"
+            android:layout_weight="1"
+            android:background="@drawable/bg_tarjeta_gris"
+            android:orientation="vertical"
+            android:padding="@dimen/relleno_tarjeta_pequeno">
+
+            <TextView
+                style="@style/Proyectada.Subtitulo"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/proyectos_tareas_bloqueadas"
+                android:textSize="@dimen/texto_pequeno" />
+
+            <TextView
+                android:id="@+id/LblProyectosBloqueadas"
+                style="@style/Proyectada.Titulo"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/estado_bloqueada" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/LblProyectosVacia"
+        style="@style/Proyectada.Subtitulo"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/separacion_muy_grande"
+        android:gravity="center"
+        android:text="@string/proyectos_vacia"
+        android:visibility="gone" />
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/LstProyectos"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:clipToPadding="false"
+        android:paddingStart="@dimen/margen_pantalla"
+        android:paddingEnd="@dimen/margen_pantalla"
+        android:paddingBottom="8dp" />
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/grosor_linea"
+        android:background="@color/borde" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/alto_barra_navegacion"
+        android:orientation="horizontal">
+
+        <Button
+            android:id="@+id/BtnProyectosNav1"
+            style="@style/Proyectada.Nav"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1" />
+
+        <Button
+            android:id="@+id/BtnProyectosNav2"
+            style="@style/Proyectada.Nav"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1" />
+
+        <Button
+            android:id="@+id/BtnProyectosNav3"
+            style="@style/Proyectada.Nav"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1" />
+
+        <Button
+            android:id="@+id/BtnProyectosNav4"
+            style="@style/Proyectada.Nav"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1" />
+
+    </LinearLayout>
+
+</LinearLayout>

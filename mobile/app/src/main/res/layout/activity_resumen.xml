@@ -1,0 +1,569 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- M08 · Resumen y estadísticas: horas y tareas finalizadas, con gráficos de barras -->
+<!-- Esta parte es de información externa que no sale en los vídeos:
+     fitsSystemWindows deja el hueco de la barra de estado y de la de gestos
+     Por qué: desde Android 15 las pantallas se dibujan por debajo de las barras del sistema -->
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:fitsSystemWindows="true">
+
+    <!-- Esta parte es de información externa que no sale en los vídeos -->
+    <!-- Por qué: ScrollView porque el resumen con sus gráficos es más largo que la pantalla -->
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="@dimen/margen_pantalla"
+            android:paddingTop="@dimen/margen_pantalla_arriba"
+            android:paddingEnd="@dimen/margen_pantalla"
+            android:paddingBottom="16dp">
+
+            <TextView
+                style="@style/Proyectada.Titulo"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/resumen_titulo" />
+
+            <TextView
+                android:id="@+id/LblResumenSubtitulo"
+                style="@style/Proyectada.Subtitulo"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content" />
+
+            <!-- Periodo (solo el técnico) -->
+            <LinearLayout
+                android:id="@+id/LayResumenPeriodo"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/separacion"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/BtnResumenSemana"
+                    style="@style/Proyectada.Chip"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/resumen_semana" />
+
+                <Button
+                    android:id="@+id/BtnResumenMes"
+                    style="@style/Proyectada.Chip"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/resumen_mes" />
+
+                <Button
+                    android:id="@+id/BtnResumenTotal"
+                    style="@style/Proyectada.Chip"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/resumen_total" />
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/separacion_pequena"
+                android:orientation="horizontal">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="@dimen/hueco_tarjetas"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_tarjeta_gris"
+                    android:orientation="vertical"
+                    android:padding="@dimen/relleno_tarjeta_pequeno">
+
+                    <TextView
+                        android:id="@+id/LblResumenDato1Titulo"
+                        style="@style/Proyectada.Subtitulo"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textSize="@dimen/texto_pequeno" />
+
+                    <TextView
+                        android:id="@+id/LblResumenDato1"
+                        style="@style/Proyectada.Titulo"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content" />
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/hueco_tarjetas"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_tarjeta_gris"
+                    android:orientation="vertical"
+                    android:padding="@dimen/relleno_tarjeta_pequeno">
+
+                    <TextView
+                        android:id="@+id/LblResumenDato2Titulo"
+                        style="@style/Proyectada.Subtitulo"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textSize="@dimen/texto_pequeno" />
+
+                    <TextView
+                        android:id="@+id/LblResumenDato2"
+                        style="@style/Proyectada.Titulo"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content" />
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/separacion_media"
+                android:orientation="horizontal">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="@dimen/hueco_tarjetas"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_tarjeta_gris"
+                    android:orientation="vertical"
+                    android:padding="@dimen/relleno_tarjeta_pequeno">
+
+                    <TextView
+                        android:id="@+id/LblResumenDato3Titulo"
+                        style="@style/Proyectada.Subtitulo"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textSize="@dimen/texto_pequeno" />
+
+                    <TextView
+                        android:id="@+id/LblResumenDato3"
+                        style="@style/Proyectada.Titulo"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content" />
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/hueco_tarjetas"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_tarjeta_gris"
+                    android:orientation="vertical"
+                    android:padding="@dimen/relleno_tarjeta_pequeno">
+
+                    <TextView
+                        android:id="@+id/LblResumenDato4Titulo"
+                        style="@style/Proyectada.Subtitulo"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textSize="@dimen/texto_pequeno" />
+
+                    <TextView
+                        android:id="@+id/LblResumenDato4"
+                        style="@style/Proyectada.Titulo"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content" />
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+            <!-- Gráfico de barras: últimos 7 días (técnico) o tareas por estado (ADMIN) -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/separacion"
+                android:background="@drawable/bg_tarjeta"
+                android:orientation="vertical"
+                android:padding="@dimen/relleno_tarjeta">
+
+                <TextView
+                    android:id="@+id/LblResumenGrafico"
+                    style="@style/Proyectada.Texto"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/montserrat_semibold"
+                    android:textSize="@dimen/texto_grande" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/separacion"
+                    android:orientation="horizontal">
+
+                    <LinearLayout
+                        android:id="@+id/LayResumenColumna1"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:gravity="center_horizontal"
+                        android:orientation="vertical">
+
+                        <LinearLayout
+                            android:layout_width="@dimen/ancho_barra_grafico"
+                            android:layout_height="@dimen/alto_grafico"
+                            android:orientation="vertical">
+
+                            <View
+                                android:id="@+id/VwResumenVacio1"
+                                android:layout_width="match_parent"
+                                android:layout_height="0dp"
+                                android:layout_weight="1" />
+
+                            <View
+                                android:id="@+id/VwResumenBarra1"
+                                android:layout_width="match_parent"
+                                android:layout_height="0dp"
+                                android:layout_weight="0" />
+
+                        </LinearLayout>
+
+                        <TextView
+                            android:id="@+id/LblResumenColumna1"
+                            style="@style/Proyectada.Subtitulo"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/separacion_muy_pequena"
+                            android:gravity="center"
+                            android:maxLines="3"
+                            android:textSize="@dimen/texto_grafico" />
+
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/LayResumenColumna2"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:gravity="center_horizontal"
+                        android:orientation="vertical">
+
+                        <LinearLayout
+                            android:layout_width="@dimen/ancho_barra_grafico"
+                            android:layout_height="@dimen/alto_grafico"
+                            android:orientation="vertical">
+
+                            <View
+                                android:id="@+id/VwResumenVacio2"
+                                android:layout_width="match_parent"
+                                android:layout_height="0dp"
+                                android:layout_weight="1" />
+
+                            <View
+                                android:id="@+id/VwResumenBarra2"
+                                android:layout_width="match_parent"
+                                android:layout_height="0dp"
+                                android:layout_weight="0" />
+
+                        </LinearLayout>
+
+                        <TextView
+                            android:id="@+id/LblResumenColumna2"
+                            style="@style/Proyectada.Subtitulo"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/separacion_muy_pequena"
+                            android:gravity="center"
+                            android:maxLines="3"
+                            android:textSize="@dimen/texto_grafico" />
+
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/LayResumenColumna3"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:gravity="center_horizontal"
+                        android:orientation="vertical">
+
+                        <LinearLayout
+                            android:layout_width="@dimen/ancho_barra_grafico"
+                            android:layout_height="@dimen/alto_grafico"
+                            android:orientation="vertical">
+
+                            <View
+                                android:id="@+id/VwResumenVacio3"
+                                android:layout_width="match_parent"
+                                android:layout_height="0dp"
+                                android:layout_weight="1" />
+
+                            <View
+                                android:id="@+id/VwResumenBarra3"
+                                android:layout_width="match_parent"
+                                android:layout_height="0dp"
+                                android:layout_weight="0" />
+
+                        </LinearLayout>
+
+                        <TextView
+                            android:id="@+id/LblResumenColumna3"
+                            style="@style/Proyectada.Subtitulo"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/separacion_muy_pequena"
+                            android:gravity="center"
+                            android:maxLines="3"
+                            android:textSize="@dimen/texto_grafico" />
+
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/LayResumenColumna4"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:gravity="center_horizontal"
+                        android:orientation="vertical">
+
+                        <LinearLayout
+                            android:layout_width="@dimen/ancho_barra_grafico"
+                            android:layout_height="@dimen/alto_grafico"
+                            android:orientation="vertical">
+
+                            <View
+                                android:id="@+id/VwResumenVacio4"
+                                android:layout_width="match_parent"
+                                android:layout_height="0dp"
+                                android:layout_weight="1" />
+
+                            <View
+                                android:id="@+id/VwResumenBarra4"
+                                android:layout_width="match_parent"
+                                android:layout_height="0dp"
+                                android:layout_weight="0" />
+
+                        </LinearLayout>
+
+                        <TextView
+                            android:id="@+id/LblResumenColumna4"
+                            style="@style/Proyectada.Subtitulo"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/separacion_muy_pequena"
+                            android:gravity="center"
+                            android:maxLines="3"
+                            android:textSize="@dimen/texto_grafico" />
+
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/LayResumenColumna5"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:gravity="center_horizontal"
+                        android:orientation="vertical">
+
+                        <LinearLayout
+                            android:layout_width="@dimen/ancho_barra_grafico"
+                            android:layout_height="@dimen/alto_grafico"
+                            android:orientation="vertical">
+
+                            <View
+                                android:id="@+id/VwResumenVacio5"
+                                android:layout_width="match_parent"
+                                android:layout_height="0dp"
+                                android:layout_weight="1" />
+
+                            <View
+                                android:id="@+id/VwResumenBarra5"
+                                android:layout_width="match_parent"
+                                android:layout_height="0dp"
+                                android:layout_weight="0" />
+
+                        </LinearLayout>
+
+                        <TextView
+                            android:id="@+id/LblResumenColumna5"
+                            style="@style/Proyectada.Subtitulo"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/separacion_muy_pequena"
+                            android:gravity="center"
+                            android:maxLines="3"
+                            android:textSize="@dimen/texto_grafico" />
+
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/LayResumenColumna6"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:gravity="center_horizontal"
+                        android:orientation="vertical">
+
+                        <LinearLayout
+                            android:layout_width="@dimen/ancho_barra_grafico"
+                            android:layout_height="@dimen/alto_grafico"
+                            android:orientation="vertical">
+
+                            <View
+                                android:id="@+id/VwResumenVacio6"
+                                android:layout_width="match_parent"
+                                android:layout_height="0dp"
+                                android:layout_weight="1" />
+
+                            <View
+                                android:id="@+id/VwResumenBarra6"
+                                android:layout_width="match_parent"
+                                android:layout_height="0dp"
+                                android:layout_weight="0" />
+
+                        </LinearLayout>
+
+                        <TextView
+                            android:id="@+id/LblResumenColumna6"
+                            style="@style/Proyectada.Subtitulo"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/separacion_muy_pequena"
+                            android:gravity="center"
+                            android:maxLines="3"
+                            android:textSize="@dimen/texto_grafico" />
+
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/LayResumenColumna7"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:gravity="center_horizontal"
+                        android:orientation="vertical">
+
+                        <LinearLayout
+                            android:layout_width="@dimen/ancho_barra_grafico"
+                            android:layout_height="@dimen/alto_grafico"
+                            android:orientation="vertical">
+
+                            <View
+                                android:id="@+id/VwResumenVacio7"
+                                android:layout_width="match_parent"
+                                android:layout_height="0dp"
+                                android:layout_weight="1" />
+
+                            <View
+                                android:id="@+id/VwResumenBarra7"
+                                android:layout_width="match_parent"
+                                android:layout_height="0dp"
+                                android:layout_weight="0" />
+
+                        </LinearLayout>
+
+                        <TextView
+                            android:id="@+id/LblResumenColumna7"
+                            style="@style/Proyectada.Subtitulo"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/separacion_muy_pequena"
+                            android:gravity="center"
+                            android:maxLines="3"
+                            android:textSize="@dimen/texto_grafico" />
+
+                    </LinearLayout>
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+            <!-- Tareas finalizadas: horas reales frente a estimadas -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/separacion"
+                android:background="@drawable/bg_tarjeta"
+                android:orientation="vertical"
+                android:padding="@dimen/relleno_tarjeta">
+
+                <TextView
+                    style="@style/Proyectada.Texto"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/montserrat_semibold"
+                    android:text="@string/resumen_tareas_finalizadas"
+                    android:textSize="@dimen/texto_grande" />
+
+                <TextView
+                    style="@style/Proyectada.Subtitulo"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/separacion_mini"
+                    android:text="@string/resumen_leyenda"
+                    android:textSize="11sp" />
+
+                <TextView
+                    android:id="@+id/LblResumenSinFinalizadas"
+                    style="@style/Proyectada.Subtitulo"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/separacion_media"
+                    android:text="@string/resumen_sin_finalizadas"
+                    android:visibility="gone" />
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/LstResumenFinalizadas"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:nestedScrollingEnabled="false" />
+
+            </LinearLayout>
+
+        </LinearLayout>
+    </ScrollView>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/grosor_linea"
+        android:background="@color/borde" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/alto_barra_navegacion"
+        android:orientation="horizontal">
+
+        <Button
+            android:id="@+id/BtnResumenNav1"
+            style="@style/Proyectada.Nav"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1" />
+
+        <Button
+            android:id="@+id/BtnResumenNav2"
+            style="@style/Proyectada.Nav"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1" />
+
+        <Button
+            android:id="@+id/BtnResumenNav3"
+            style="@style/Proyectada.Nav"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1" />
+
+        <Button
+            android:id="@+id/BtnResumenNav4"
+            style="@style/Proyectada.Nav"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1" />
+
+    </LinearLayout>
+
+</LinearLayout>

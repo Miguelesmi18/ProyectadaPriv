@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- M09 · Perfil y ajustes: datos del usuario, idioma, datos locales y cerrar sesión -->
+<!-- Esta parte es de información externa que no sale en los vídeos:
+     fitsSystemWindows deja el hueco de la barra de estado y de la de gestos
+     Por qué: desde Android 15 las pantallas se dibujan por debajo de las barras del sistema -->
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:fitsSystemWindows="true">
+
+    <!-- Esta parte es de información externa que no sale en los vídeos -->
+    <!-- Por qué: ScrollView porque la pantalla del perfil es más larga que el móvil -->
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="@dimen/margen_pantalla"
+            android:paddingTop="@dimen/margen_pantalla_arriba"
+            android:paddingEnd="@dimen/margen_pantalla"
+            android:paddingBottom="16dp">
+
+            <TextView
+                style="@style/Proyectada.Titulo"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/perfil_titulo" />
+
+            <TextView
+                android:id="@+id/LblPerfilAvatar"
+                style="@style/Proyectada.Avatar"
+                android:layout_width="80dp"
+                android:layout_height="80dp"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="@dimen/separacion_muy_grande"
+                android:textSize="@dimen/texto_titulo" />
+
+            <TextView
+                android:id="@+id/LblPerfilNombre"
+                style="@style/Proyectada.Titulo"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="@dimen/separacion_media"
+                android:textSize="20sp" />
+
+            <TextView
+                android:id="@+id/LblPerfilRol"
+                style="@style/Proyectada.Etiqueta"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="@dimen/separacion_muy_pequena"
+                android:background="@drawable/bg_estado_por_hacer"
+                android:textColor="@color/tinta" />
+
+            <TextView
+                android:id="@+id/LblPerfilUsuario"
+                style="@style/Proyectada.Subtitulo"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="@dimen/separacion_muy_pequena" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/separacion_muy_grande"
+                android:background="@drawable/bg_tarjeta"
+                android:orientation="vertical"
+                android:padding="@dimen/relleno_tarjeta_medio">
+
+                <TextView
+                    style="@style/Proyectada.Texto"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/idioma" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/separacion_media_pequena"
+                    android:orientation="horizontal">
+
+                    <Button
+                        android:id="@+id/BtnPerfilCa"
+                        style="@style/Proyectada.Chip"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:layout_marginBottom="0dp"
+                        android:background="@drawable/bg_idioma"
+                        android:text="@string/idioma_ca" />
+
+                    <Button
+                        android:id="@+id/BtnPerfilEs"
+                        style="@style/Proyectada.Chip"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:layout_marginBottom="0dp"
+                        android:background="@drawable/bg_idioma"
+                        android:text="@string/idioma_es" />
+
+                    <Button
+                        android:id="@+id/BtnPerfilEn"
+                        style="@style/Proyectada.Chip"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:layout_marginBottom="0dp"
+                        android:layout_marginEnd="0dp"
+                        android:background="@drawable/bg_idioma"
+                        android:text="@string/idioma_en" />
+
+                </LinearLayout>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/grosor_linea"
+                    android:layout_marginTop="@dimen/separacion_media_grande"
+                    android:background="@color/borde" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/separacion_media_grande"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        style="@style/Proyectada.Texto"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="@string/perfil_datos_locales" />
+
+                    <TextView
+                        android:id="@+id/LblPerfilDatosLocales"
+                        style="@style/Proyectada.Subtitulo"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content" />
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+            <Button
+                android:id="@+id/BtnPerfilCerrarSesion"
+                style="@style/Proyectada.Boton"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/alto_boton"
+                android:layout_marginTop="@dimen/separacion_grande"
+                android:background="@drawable/bg_cerrar_sesion"
+                android:text="@string/perfil_cerrar_sesion"
+                android:textColor="@color/estado_bloqueada" />
+
+        </LinearLayout>
+    </ScrollView>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/grosor_linea"
+        android:background="@color/borde" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/alto_barra_navegacion"
+        android:orientation="horizontal">
+
+        <Button
+            android:id="@+id/BtnPerfilNav1"
+            style="@style/Proyectada.Nav"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1" />
+
+        <Button
+            android:id="@+id/BtnPerfilNav2"
+            style="@style/Proyectada.Nav"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1" />
+
+        <Button
+            android:id="@+id/BtnPerfilNav3"
+            style="@style/Proyectada.Nav"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1" />
+
+        <Button
+            android:id="@+id/BtnPerfilNav4"
+            style="@style/Proyectada.Nav"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1" />
+
+    </LinearLayout>
+
+</LinearLayout>
